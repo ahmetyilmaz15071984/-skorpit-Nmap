@@ -10,8 +10,8 @@ android {
         applicationId "com.iskorpit.nmaptools"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
     }
 
     // Sabit imza: yeni sürümler eskisinin üzerine kurulabilsin diye

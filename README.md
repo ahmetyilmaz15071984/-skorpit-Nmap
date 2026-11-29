@@ -2,6 +2,8 @@
 
 Android için Nmap komut uygulaması: 162 komut ayrı ayrı kartlarda, uygulama içi terminal, komut oluşturucu ve Termux köprüsü. Arka plan: `app/src/main/assets/bg.jpg`.
 
+**Diller:** Türkçe, English, Deutsch, Français, Polski, Italiano. Uygulama telefonun dilini otomatik seçer; üstteki 🌐 butonundan ya da terminalde `lang de` ile değiştirilir. Çeviriler `app/src/main/assets/lang/` klasöründe, her dil tek dosya.
+
 ## APK'yı indir
 
 Her yüklemede **Actions → APK Derle** otomatik çalışır (~3-5 dk) ve APK'yı **Releases** bölümüne koyar:

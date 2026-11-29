@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050507">
 <title>iskorpit Nmap tools</title>
+<script>window.I18N={L:{},order:[],add:function(c,n,o){o.code=c;o.name=n;this.L[c]=o;this.order.push(c);}};</script>
+<script src="lang/tr.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/pl.js"></script>
+<script src="lang/it.js"></script>
 <style>
 :root{
   --red:#ff2a3a;--red-d:#a50e18;--teal:#20e3c6;--amber:#ffb020;
@@ -24,20 +31,24 @@ button{font-family:inherit}
 code{font-family:var(--mono)}
 
 /* header */
-.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:20;display:flex;align-items:center;gap:10px;padding:0 14px;background:linear-gradient(180deg,rgba(5,5,8,.94),rgba(5,5,8,.74));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,42,58,.25)}
-.logo{width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,42,58,.55),0 0 14px rgba(255,42,58,.45)}
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:20;display:flex;align-items:center;gap:9px;padding:0 12px;background:linear-gradient(180deg,rgba(5,5,8,.94),rgba(5,5,8,.74));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,42,58,.25)}
+.logo{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(255,42,58,.55),0 0 14px rgba(255,42,58,.45)}
 .brand{display:flex;flex-direction:column;line-height:1;min-width:0}
-.brand b{font:800 17px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 0 10px rgba(255,42,58,.9),0 0 2px #ff2a3a}
-.brand span{font:700 10px/1 var(--mono);letter-spacing:.32em;color:var(--teal);margin-top:6px}
-.stat{all:unset;margin-left:auto;font:700 10px/1 var(--mono);letter-spacing:.08em;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut);display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
-.stat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.brand b{font:800 16px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 0 10px rgba(255,42,58,.9),0 0 2px #ff2a3a}
+.brand span{font:700 9.5px/1 var(--mono);letter-spacing:.3em;color:var(--teal);margin-top:6px}
+.pill{all:unset;font:700 10px/1 var(--mono);letter-spacing:.06em;padding:7px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex:none}
+.lng{margin-left:auto;color:#fff}
+.lng svg{width:14px;height:14px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.stat{max-width:31vw}
+.stat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;flex:none}
+.stat span{overflow:hidden;text-overflow:ellipsis}
 .ok{color:var(--teal)!important;border-color:rgba(32,227,198,.35)!important}
 .warn{color:var(--amber)!important;border-color:rgba(255,176,32,.4)!important}
 .bad{color:var(--red)!important;border-color:rgba(255,42,58,.45)!important}
 
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;height:var(--nav);z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(5,5,8,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.nav button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--dim);font:600 10.5px/1 var(--sans);letter-spacing:.03em;position:relative;cursor:pointer}
+.nav button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--dim);font:600 10.5px/1.1 var(--sans);letter-spacing:.02em;position:relative;cursor:pointer;text-align:center;padding:0 2px}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav button.on{color:#fff}
 .nav button.on svg{stroke:var(--red);filter:drop-shadow(0 0 6px rgba(255,42,58,.8))}
@@ -49,9 +60,9 @@ body.kb .nav{display:none}
 /* hero + tools */
 .hero{height:46vh;min-height:250px;display:flex;align-items:flex-end;padding:0 14px 14px}
 .hero-in{width:100%}
-.kicker{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--teal);text-shadow:0 1px 6px #000,0 0 2px #000;margin-bottom:10px}
+.kicker{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--teal);text-shadow:0 1px 6px #000,0 0 2px #000;margin-bottom:10px;text-transform:uppercase}
 .tgt{display:flex;align-items:stretch;background:rgba(0,0,0,.74);border:1px solid rgba(255,42,58,.6);border-radius:12px;overflow:hidden;box-shadow:0 0 22px rgba(255,42,58,.28)}
-.tgt span{font:800 11px/1 var(--mono);letter-spacing:.14em;color:#fff;background:linear-gradient(180deg,var(--red),var(--red-d));padding:0 12px;display:flex;align-items:center}
+.tgt span{font:800 11px/1 var(--mono);letter-spacing:.12em;color:#fff;background:linear-gradient(180deg,var(--red),var(--red-d));padding:0 12px;display:flex;align-items:center;text-transform:uppercase}
 .tgt input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 15px/1 var(--mono);padding:14px 12px}
 .legal{margin-top:9px;font-size:11.5px;color:#dcdce3;text-shadow:0 1px 4px #000}
 .legal b{color:var(--amber)}
@@ -68,7 +79,7 @@ body.kb .nav{display:none}
 
 /* list + cards */
 #list{padding:2px 12px 0}
-.cat{display:flex;align-items:center;gap:10px;margin:22px 2px 3px;font:800 13px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000}
+.cat{display:flex;align-items:center;gap:10px;margin:22px 2px 3px;font:800 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000}
 .cat span{color:var(--red)}
 .cat em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px;letter-spacing:.04em}
 .catd{margin:0 2px 10px;color:var(--mut);font-size:12px;text-shadow:0 1px 4px #000}
@@ -84,10 +95,11 @@ body.kb .nav{display:none}
 .card p{margin:0 0 9px;color:#bdbdc8;font-size:12.5px;line-height:1.45}
 .act{display:flex;gap:6px;flex-wrap:wrap}
 .btn{all:unset;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:650 12px/1 var(--sans);padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#e3e3e8;cursor:pointer}
-.btn:active,.chip:active,.key:active,.tg:active{transform:scale(.96)}
+.btn:active,.chip:active,.key:active,.tg:active,.pill:active,.lopt:active{transform:scale(.96)}
 .btn.pri{background:linear-gradient(180deg,#ff3646,#c3121e);border-color:transparent;color:#fff;box-shadow:0 2px 12px rgba(255,42,58,.35)}
-.card .btn.pri{margin-left:auto}
+.card .btn.pri,.prev .btn.pri{margin-left:auto}
 .btn.tl{color:var(--teal);border-color:rgba(32,227,198,.3)}
+.btn.big{padding:12px 14px;font-size:13px}
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
 
@@ -120,11 +132,11 @@ body.kb #v-term.on{bottom:0}
 
 /* builder + setup */
 .wrap{padding:12px 12px 4px}
-.ttl{font:800 12.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:14px 2px 10px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 6px #000}
+.ttl{font:800 12.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:14px 2px 10px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 6px #000}
 .ttl:first-child{margin-top:4px}
-.ttl::before{content:"";width:3px;height:14px;background:var(--red);box-shadow:0 0 8px var(--red);border-radius:2px}
+.ttl::before{content:"";width:3px;height:14px;background:var(--red);box-shadow:0 0 8px var(--red);border-radius:2px;flex:none}
 .pnl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.lbl{display:block;font:700 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--mut);margin:4px 0 8px;text-transform:uppercase}
+.lbl{display:block;font:700 10.5px/1.2 var(--mono);letter-spacing:.12em;color:var(--mut);margin:4px 0 8px;text-transform:uppercase}
 .pnl .lbl~.lbl{margin-top:16px}
 .sel,.inp{width:100%;-webkit-appearance:none;appearance:none;background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:9px;color:var(--txt);font:500 14px/1.2 var(--sans);padding:12px;outline:0}
 .inp{font-family:var(--mono)}
@@ -142,7 +154,7 @@ option{background:#121217;color:#eee}
 .prev .cmd{margin:0 0 9px;font-size:13px}
 .note{color:var(--amber);font-size:12px;margin:0 0 9px;display:none}
 .note.on{display:block}
-.st-big{display:flex;align-items:center;gap:12px;font:800 15px/1.2 var(--mono);letter-spacing:.08em}
+.st-big{display:flex;align-items:center;gap:12px;font:800 15px/1.2 var(--mono);letter-spacing:.06em}
 .st-dot{width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;flex:none}
 .pnl p{margin:8px 0 10px;color:#bdbdc8;font-size:12.5px}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0}
@@ -151,7 +163,7 @@ option{background:#121217;color:#eee}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:800 12px/1 var(--mono);background:rgba(255,42,58,.16);color:var(--red);border:1px solid rgba(255,42,58,.45)}
 .steps h4{margin:3px 0 4px;font-size:14px}
 .steps p{margin:0 0 8px}
-.code{display:flex;align-items:flex-start;gap:8px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:9px 10px;font:500 12px/1.5 var(--mono);color:#d6d6de;margin-bottom:6px}
+.code{display:flex;align-items:flex-start;gap:10px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:9px 10px;font:500 12px/1.5 var(--mono);color:#d6d6de;margin-bottom:6px}
 .code span{flex:1;word-break:break-all}
 .code span::before{content:"$ ";color:var(--red)}
 .code button{all:unset;color:var(--teal);font:700 11.5px/1.5 var(--sans);cursor:pointer;flex:none}
@@ -162,38 +174,54 @@ option{background:#121217;color:#eee}
 .sw input:checked::after{left:21px;background:#fff}
 .sw b{display:block;font-size:14px}
 .sw small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.row{display:flex;align-items:center;gap:12px}
+.row b{flex:1;font-size:14px}
 .legalbox{border-color:rgba(255,176,32,.35)}
 .legalbox p{margin:0 0 8px}.legalbox p:last-child{margin:0}
 .about{text-align:center;color:var(--dim);font:500 11px/1.6 var(--mono);padding:8px 0 6px}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:rgba(14,14,19,.97);border:1px solid rgba(32,227,198,.45);color:#fff;font:600 13px/1.35 var(--sans);padding:10px 14px;border-radius:10px;transition:.22s;z-index:50;max-width:88vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.55)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 14px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:rgba(14,14,19,.97);border:1px solid rgba(32,227,198,.45);color:#fff;font:600 13px/1.35 var(--sans);padding:10px 14px;border-radius:10px;transition:.22s;z-index:70;max-width:88vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.55)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body.kb .toast{bottom:14px}
+
+/* language sheet */
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.sheet-in{width:100%;max-height:82vh;overflow:auto;background:#0c0c11;border-top:1px solid rgba(255,42,58,.5);border-radius:18px 18px 0 0;padding:16px 12px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.sheet h3{margin:2px 4px 14px;font:800 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.sheet h3::before{content:"";width:3px;height:14px;background:var(--red);box-shadow:0 0 8px var(--red);border-radius:2px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lopt{all:unset;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer}
+.lopt i{font:800 11px/1 var(--mono);font-style:normal;letter-spacing:.06em;color:var(--teal);border:1px solid rgba(32,227,198,.35);border-radius:6px;padding:5px 6px}
+.lopt b{font-size:15px;font-weight:650}
+.lopt.on{border-color:rgba(255,42,58,.65);background:rgba(255,42,58,.14)}
+.lopt.on i{color:#fff;border-color:var(--red);background:var(--red)}
 </style>
 </head>
 <body class="v-cmds">
 
 <header class="hdr">
   <img class="logo" src="icon.png" alt="">
-  <div class="brand"><b>iskorpit</b><span>NMAP TOOLS</span></div>
-  <button class="stat" id="stat" data-v="setup">…</button>
+  <div class="brand"><b lang="tr">iskorpit</b><span>NMAP TOOLS</span></div>
+  <button class="pill lng" id="lngBtn" data-sheet="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="lngCode">EN</span></button>
+  <button class="pill stat" id="stat" data-v="setup"><span id="statLbl">…</span></button>
 </header>
 
 <main>
-  <!-- KOMUTLAR -->
+  <!-- COMMANDS -->
   <section class="view on" id="v-cmds">
     <div class="hero"><div class="hero-in">
-      <div class="kicker" id="kicker">// NMAP KOMUT KATALOĞU</div>
-      <label class="tgt"><span>HEDEF</span><input id="tgt" class="tgtIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ip, alan adı veya ağ"></label>
-      <div class="legal"><b>⚠</b> Yalnızca sahibi olduğun veya izin aldığın sistemleri tara.</div>
+      <div class="kicker" id="kicker"></div>
+      <label class="tgt"><span data-i="target"></span><input id="tgt" class="tgtIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-ip="target_ph"></label>
+      <div class="legal"><b>⚠</b> <span data-i="legal_short"></span></div>
     </div></div>
     <div class="tools">
-      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Komut, bayrak veya açıklama ara…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" data-ip="search_ph" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="chips" id="chips"></div>
     </div>
     <div id="list"></div>
   </section>
 
-  <!-- TERMİNAL -->
+  <!-- TERMINAL -->
   <section class="view" id="v-term">
     <div class="term">
       <div class="tbar"><i></i><i></i><i></i><span>iskorpit@nmap: ~</span></div>
@@ -203,368 +231,315 @@ body.kb .toast{bottom:14px}
     </div>
   </section>
 
-  <!-- OLUŞTURUCU -->
+  <!-- BUILDER -->
   <section class="view" id="v-build"><div class="wrap">
-    <div class="ttl">Komut Oluşturucu</div>
+    <div class="ttl" data-i="builder"></div>
     <div class="pnl prev">
       <div class="cmd" id="bPrev"></div>
       <p class="note" id="bNote"></p>
-      <div class="act"><button class="btn" data-b="copy">Kopyala</button><button class="btn tl" data-b="term">Terminal</button><button class="btn pri" data-b="run" style="margin-left:auto">▶ Termux'ta çalıştır</button></div>
+      <div class="act"><button class="btn" data-b="copy" data-i="copy"></button><button class="btn tl" data-b="term" data-i="term"></button><button class="btn pri" data-b="run" data-i="run_termux"></button></div>
     </div>
     <div class="pnl">
-      <span class="lbl">Hedef</span>
+      <span class="lbl" data-i="b_target"></span>
       <input class="inp tgtIn" id="bTgt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="scanme.nmap.org">
-      <span class="lbl">Tarama tipi</span>
-      <select class="sel" id="bScan">
-        <option value="">Varsayılan (root varsa -sS, yoksa -sT)</option>
-        <option value="-sT">-sT · TCP Connect (root gerekmez)</option>
-        <option value="-sS">-sS · TCP SYN (root)</option>
-        <option value="-sU">-sU · UDP (root)</option>
-        <option value="-sn">-sn · Sadece ping / cihaz keşfi</option>
-        <option value="-sA">-sA · TCP ACK (root)</option>
-        <option value="-sF">-sF · TCP FIN (root)</option>
-        <option value="-sN">-sN · TCP Null (root)</option>
-        <option value="-sX">-sX · TCP Xmas (root)</option>
-        <option value="-sL">-sL · Liste taraması</option>
-      </select>
-      <span class="lbl">Portlar</span>
-      <select class="sel" id="bPorts">
-        <option value="">Varsayılan (en yaygın 1000)</option>
-        <option value="-F">-F · Hızlı (100 port)</option>
-        <option value="--top-ports 20">--top-ports 20</option>
-        <option value="-p 1-1024">-p 1-1024</option>
-        <option value="-p-">-p- · Tüm portlar (65535)</option>
-        <option value="custom">Özel…</option>
-      </select>
-      <input class="inp" id="bPCustom" style="display:none;margin-top:8px" placeholder="ör. 22,80,443 veya 1-500" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <span class="lbl">Zamanlama</span>
+      <span class="lbl" data-i="b_scan"></span>
+      <select class="sel" id="bScan"></select>
+      <span class="lbl" data-i="b_ports"></span>
+      <select class="sel" id="bPorts"></select>
+      <input class="inp" id="bPCustom" style="display:none;margin-top:8px" data-ip="po_ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <span class="lbl" data-i="b_timing"></span>
       <div class="seg" id="bTime"><button data-t="" class="on">—</button><button data-t="0">T0</button><button data-t="1">T1</button><button data-t="2">T2</button><button data-t="3">T3</button><button data-t="4">T4</button><button data-t="5">T5</button></div>
     </div>
     <div class="pnl">
-      <span class="lbl">Algılama &amp; keşif</span>
-      <div class="tgs" id="bOpts">
-        <button class="tg" data-f="-sV">-sV versiyon</button>
-        <button class="tg" data-f="-sC">-sC script</button>
-        <button class="tg" data-f="-O">-O işletim sis.<small>ROOT</small></button>
-        <button class="tg" data-f="-A">-A agresif<small>ROOT</small></button>
-        <button class="tg" data-f="-Pn">-Pn ping yok</button>
-        <button class="tg" data-f="-n">-n DNS yok</button>
-        <button class="tg" data-f="--traceroute">--traceroute<small>ROOT</small></button>
-        <button class="tg" data-f="-6">-6 IPv6</button>
-      </div>
-      <span class="lbl">Çıktı</span>
-      <div class="tgs" id="bOpts2">
-        <button class="tg" data-f="-v">-v ayrıntılı</button>
-        <button class="tg" data-f="--open">--open sadece açık</button>
-        <button class="tg" data-f="--reason">--reason neden</button>
-      </div>
+      <span class="lbl" data-i="b_detect"></span>
+      <div class="tgs" id="bOpts"></div>
+      <span class="lbl" data-i="b_output"></span>
+      <div class="tgs" id="bOpts2"></div>
     </div>
     <div class="pnl">
-      <span class="lbl">NSE script</span>
-      <select class="sel" id="bScript">
-        <option value="">Yok</option>
-        <option value="default">default · varsayılan scriptler</option>
-        <option value="safe">safe · güvenli scriptler</option>
-        <option value="vuln">vuln · zafiyet kontrolü (kendi sistemin)</option>
-        <option value="banner">banner · servis karşılama mesajı</option>
-        <option value="http-title,http-headers">http-title, http-headers</option>
-        <option value="ssl-cert,ssl-enum-ciphers">ssl-cert, ssl-enum-ciphers</option>
-        <option value="ssh2-enum-algos,ssh-hostkey">ssh2-enum-algos, ssh-hostkey</option>
-        <option value="dns-brute">dns-brute · alt alan adları</option>
-        <option value="whois-domain">whois-domain</option>
-        <option value="ftp-anon">ftp-anon</option>
-        <option value="smb-os-discovery,smb-protocols">smb-os-discovery, smb-protocols</option>
-      </select>
-      <span class="lbl">Dosyaya kaydet</span>
-      <select class="sel" id="bOut">
-        <option value="">Kaydetme</option>
-        <option value="-oN tarama.txt">-oN tarama.txt (metin)</option>
-        <option value="-oX tarama.xml">-oX tarama.xml (XML)</option>
-        <option value="-oG tarama.gnmap">-oG tarama.gnmap (grep)</option>
-        <option value="-oA tarama">-oA tarama (hepsi)</option>
-      </select>
+      <span class="lbl" data-i="b_script"></span>
+      <select class="sel" id="bScript"></select>
+      <span class="lbl" data-i="b_save"></span>
+      <select class="sel" id="bOut"></select>
     </div>
   </div></section>
 
-  <!-- KURULUM -->
+  <!-- SETUP -->
   <section class="view" id="v-setup"><div class="wrap">
-    <div class="ttl">Termux Bağlantısı</div>
+    <div class="ttl" data-i="setup_conn"></div>
     <div class="pnl">
       <div class="st-big" id="stBig"><span class="st-dot"></span><span id="stLbl">…</span></div>
       <p id="stTxt"></p>
       <div class="act">
-        <button class="btn" data-x="openTermux">Termux'u aç</button>
-        <button class="btn tl" data-x="perm">İzin ver</button>
-        <button class="btn" data-x="appset">Uygulama ayarları</button>
+        <button class="btn" data-x="openTermux" data-i="open_termux"></button>
+        <button class="btn tl" data-x="perm" data-i="allow"></button>
+        <button class="btn" data-x="appset" data-i="app_settings"></button>
       </div>
     </div>
 
-    <div class="ttl">Kurulum Adımları</div>
+    <div class="ttl" data-i="steps"></div>
     <div class="pnl"><ol class="steps">
-      <li><h4>Termux'u kur</h4><p>Play Store'daki sürüm eski ve güncellenmiyor. F-Droid veya GitHub sürümünü kur.</p>
-        <div class="act"><button class="btn" data-url="https://f-droid.org/packages/com.termux/">F-Droid</button><button class="btn" data-url="https://github.com/termux/termux-app/releases">GitHub</button></div></li>
-      <li><h4>Paketleri güncelle</h4><p>Termux'u aç ve yapıştır:</p><div class="code" data-cmd="pkg update &amp;&amp; pkg upgrade -y"></div></li>
-      <li><h4>Nmap'i kur</h4><div class="code" data-cmd="pkg install nmap -y"></div></li>
-      <li><h4>Dış komut iznini aç</h4><p>Bu uygulamanın Termux'a komut gönderebilmesi için gerekli. Termux'a elle yapıştır:</p><div class="code" data-cmd='mkdir -p ~/.termux &amp;&amp; echo "allow-external-apps=true" &gt;&gt; ~/.termux/termux.properties &amp;&amp; termux-reload-settings'></div></li>
-      <li><h4>Bu uygulamaya izin ver</h4><p>"Termux ortamında komut çalıştır" iznini onayla.</p><button class="btn tl" data-x="perm">İzin iste</button></li>
-      <li><h4>Termux'a "üstte göster" izni</h4><p>Android 10 ve üstü: Ayarlar → Uygulamalar → Termux → <b>Diğer uygulamaların üzerinde göster</b> → İzin ver. Bu olmadan Termux arka plandan açılamaz.</p></li>
-      <li><h4>Test et</h4><div class="code" data-cmd="nmap --version" data-runnable="1"></div></li>
+      <li><h4 data-i="s1_h"></h4><p data-i="s1_p"></p>
+        <div class="act"><button class="btn pri big" data-url="https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3+github-debug_universal.apk" data-i="s1_btn"></button><button class="btn" data-url="https://f-droid.org/packages/com.termux/">F-Droid</button></div></li>
+      <li><h4 data-i="s2_h"></h4><p data-i="s2_p"></p><div class="code" data-cmd="pkg update &amp;&amp; pkg upgrade -y"></div></li>
+      <li><h4 data-i="s3_h"></h4><div class="code" data-cmd="pkg install nmap -y"></div></li>
+      <li><h4 data-i="s4_h"></h4><p data-i="s4_p"></p><div class="code" data-cmd='mkdir -p ~/.termux &amp;&amp; echo "allow-external-apps=true" &gt;&gt; ~/.termux/termux.properties &amp;&amp; termux-reload-settings'></div></li>
+      <li><h4 data-i="s5_h"></h4><p data-i="s5_p"></p><button class="btn tl" data-x="perm" data-i="s5_btn"></button></li>
+      <li><h4 data-i="s6_h"></h4><p data-ih="s6_p"></p></li>
+      <li><h4 data-i="s7_h"></h4><div class="code" data-cmd="nmap --version" data-runnable="1"></div></li>
     </ol></div>
 
-    <div class="ttl">Ayarlar</div>
+    <div class="ttl" data-i="settings"></div>
     <div class="pnl">
-      <label class="sw"><input type="checkbox" id="rootSw"><div><b>Root modu</b><small>nmap komutlarının başına <code>sudo</code> ekler. Root'lu cihaz + <code>pkg install tsu</code> gerekir. Root yoksa kapalı bırak; -sT taramaları root'suz çalışır.</small></div></label>
+      <div class="row" style="margin-bottom:14px"><b data-i="language"></b><button class="btn tl" data-sheet="1" id="lngBtn2"></button></div>
+      <label class="sw"><input type="checkbox" id="rootSw"><div><b data-i="root_mode"></b><small data-ih="root_desc"></small></div></label>
     </div>
 
-    <div class="ttl">Yasal Uyarı</div>
+    <div class="ttl" data-i="legal"></div>
     <div class="pnl legalbox">
-      <p>Nmap güçlü bir ağ tarama aracıdır. Yalnızca <b>sahibi olduğun</b> ya da <b>yazılı izin aldığın</b> sistemleri tara. İzinsiz tarama yasal sorumluluk doğurabilir.</p>
-      <p>Deneme için Nmap projesinin izin verdiği <code>scanme.nmap.org</code> adresini kullanabilirsin; yoğun ya da sürekli tarama yapma.</p>
+      <p data-ih="legal1"></p>
+      <p data-ih="legal2"></p>
     </div>
-    <div class="about">iskorpit Nmap tools v1.0<br>Nmap, Nmap Software LLC'nin ürünüdür · bu uygulama resmi değildir</div>
+    <div class="about">iskorpit Nmap tools v1.1<br><span data-i="about"></span></div>
   </div></section>
 </main>
 
 <nav class="nav" id="nav">
-  <button data-v="cmds" class="on"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Komutlar</span></button>
-  <button data-v="term"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><span>Terminal</span></button>
-  <button data-v="build"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Oluşturucu</span></button>
-  <button data-v="setup"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>Kurulum</span></button>
+  <button data-v="cmds" class="on"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i="nav_cmds"></span></button>
+  <button data-v="term"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><span data-i="nav_term"></span></button>
+  <button data-v="build"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span data-i="nav_build"></span></button>
+  <button data-v="setup"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span data-i="nav_setup"></span></button>
 </nav>
 
+<div class="sheet" id="sheet"><div class="sheet-in"><h3 data-i="language"></h3><div class="lgrid" id="lgrid"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
 'use strict';
 
-/* ───────────── KOMUT KATALOĞU ─────────────
-   Satır biçimi:  komut § başlık § açıklama § R (R = root gerekir)
-   {T} = hedef kutusundaki değer                                  */
-const DATA = `
-# Hedef Belirleme § Neyi tarayacağını tanımla: tek IP'den alt ağa
-nmap 192.168.1.1 § Tek IP adresi § Tek bir IP'yi varsayılan ayarlarla tarar (en yaygın 1000 TCP portu).
-nmap {T} § Alan adı / host § Alan adını IP'ye çözüp tarar. Hedef kutusundaki değer kullanılır.
-nmap 192.168.1.1 192.168.1.20 § Birden fazla hedef § Boşlukla ayrılmış hedeflerin hepsini tek seferde tarar.
-nmap 192.168.1.1,5,10 § Son oktet listesi § Virgülle .1, .5 ve .10 adreslerini kısaca belirtir.
-nmap 192.168.1.1-50 § IP aralığı § 192.168.1.1 ile .50 arasındaki tüm adresleri tarar.
-nmap 192.168.1.0/24 § CIDR alt ağ § /24 alt ağındaki 256 adresin tamamını tarar.
-nmap '192.168.1.*' § Joker karakter § * ile oktetin 0-255 tüm değerlerini kapsar. Kabuk genişletmesin diye tırnak içinde.
-nmap -iL hedefler.txt § Dosyadan hedef oku § hedefler.txt içindeki (satır veya boşlukla ayrılmış) tüm hedefleri tarar.
-nmap 192.168.1.0/24 --exclude 192.168.1.1 § Hedef hariç tut § Alt ağı tarar ama belirtilen adresi atlar.
-nmap 192.168.1.0/24 --excludefile haric.txt § Dosyadakileri hariç tut § haric.txt içindeki adresleri taramadan çıkarır.
-nmap -6 {T} § IPv6 hedef § IPv6 taramasını açar; hedefin IPv6 adresi olmalı.
-# Host Keşfi § Ağda hangi cihazlar ayakta?
-nmap -sL 192.168.1.0/24 § Liste taraması § Hedeflere paket göndermez; sadece listeyi ve ters DNS adlarını gösterir.
-nmap -sn 192.168.1.0/24 § Ping taraması § Sadece ayakta olan cihazları bulur, port taramaz. Wi-Fi'daki cihazları görmek için ideal.
-nmap -Pn {T} § Ping'i atla § Host keşfini atlar, hedefi açık sayıp doğrudan port tarar. Ping'e cevap vermeyen hedefler için.
-nmap -sn -PS22,80,443 {T} § TCP SYN ping § Belirtilen portlara SYN göndererek hostun ayakta olup olmadığını anlar.
-nmap -sn -PA80,443 {T} § TCP ACK ping § ACK paketiyle keşif; durum tutmayan güvenlik duvarlarında işe yarar. § R
-nmap -sn -PU53,161 {T} § UDP ping § UDP paketleriyle keşif yapar. § R
-nmap -sn -PY80 {T} § SCTP INIT ping § SCTP INIT paketiyle keşif. § R
-nmap -sn -PE {T} § ICMP echo ping § Klasik ping (echo request) ile keşif. § R
-nmap -sn -PP {T} § ICMP timestamp ping § ICMP zaman damgası isteğiyle keşif; echo engelliyse alternatif. § R
-nmap -sn -PM {T} § ICMP adres maskesi ping § ICMP adres maskesi isteğiyle keşif. § R
-nmap -sn -PO {T} § IP protokol ping § ICMP, IGMP ve IP-in-IP paketleriyle keşif. § R
-nmap -sn -PR 192.168.1.0/24 § ARP ping § Yerel ağda ARP ile en hızlı ve en güvenilir keşif. § R
-nmap -sn --disable-arp-ping 192.168.1.0/24 § ARP ping'i kapat § Yerel ağda bile ARP yerine diğer ping türlerini kullanır. § R
-nmap -n {T} § DNS çözümleme kapalı § Ters DNS sorgusu yapmaz; taramayı hızlandırır.
-nmap -R {T} § Her zaman ters DNS § Kapalı görünenler dahil tüm hedefler için ters DNS yapar.
-nmap --dns-servers 1.1.1.1,8.8.8.8 {T} § Özel DNS sunucusu § Ad çözümleme için belirtilen DNS sunucularını kullanır.
-nmap --system-dns {T} § Sistem DNS çözücüsü § Nmap'in kendi çözücüsü yerine sistemin DNS'ini kullanır.
-nmap --traceroute {T} § Traceroute § Taramadan sonra hedefe giden ağ yolunu (hop'ları) gösterir. § R
-# Tarama Teknikleri § TCP, UDP ve özel paket taramaları
-nmap -sS {T} § TCP SYN (yarı açık) § Root'un varsayılanı. Bağlantıyı tamamlamaz; hızlı ve az iz bırakır. § R
-nmap -sT {T} § TCP Connect § Tam TCP bağlantısı kurar. Root gerektirmez — Termux'ta varsayılan budur.
-nmap -sU {T} § UDP taraması § DNS, SNMP, DHCP gibi UDP servislerini bulur. Yavaştır. § R
-nmap -sS -sU -p U:53,161,T:22,80,443 {T} § TCP + UDP birlikte § SYN ve UDP taramasını protokole özel portlarla tek komutta yapar. § R
-nmap -sA {T} § TCP ACK § Açık/kapalı demez; güvenlik duvarının portu filtreleyip filtrelemediğini gösterir. § R
-nmap -sW {T} § TCP Window § ACK gibi çalışır; bazı sistemlerde pencere boyutundan açık portu ayırt eder. § R
-nmap -sM {T} § TCP Maimon § FIN/ACK bayraklı tarama; bazı BSD türevlerinde sonuç verir. § R
-nmap -sN {T} § TCP Null § Hiç bayrak olmayan paket gönderir; durum tutmayan filtreleri test eder. § R
-nmap -sF {T} § TCP FIN § Sadece FIN bayraklı paket gönderir. § R
-nmap -sX {T} § TCP Xmas § FIN, PSH ve URG bayrakları açık paket gönderir. § R
-nmap --scanflags SYNURG {T} § Özel TCP bayrakları § Bayrakları elle belirler (URG ACK PSH RST SYN FIN). § R
-nmap -sY {T} § SCTP INIT § SCTP servislerini (telekom, SIGTRAN) tarar. § R
-nmap -sZ {T} § SCTP COOKIE-ECHO § Daha sessiz SCTP taraması; açık ve filtrelenmiş portu ayıramaz. § R
-nmap -sO {T} § IP protokol taraması § Hedefin hangi IP protokollerini (TCP, UDP, ICMP, GRE…) desteklediğini bulur. § R
-# Port Belirleme § Hangi portlar taransın?
-nmap -p 22 {T} § Tek port § Sadece 22 numaralı portu tarar.
-nmap -p 22,80,443 {T} § Port listesi § Virgülle ayrılmış portları tarar.
-nmap -p 1-1000 {T} § Port aralığı § 1 ile 1000 arasındaki tüm portları tarar.
-nmap -p- {T} § Tüm portlar § 1-65535 arası tüm TCP portlarını tarar. Uzun sürebilir.
-nmap -p http,https,ssh {T} § Servis adıyla port § Portları nmap-services dosyasındaki isimleriyle seçer.
-nmap -sU -sS -p U:53,T:21-25,80 {T} § Protokole özel portlar § U: ile UDP, T: ile TCP portlarını ayrı belirtir. § R
-nmap -F {T} § Hızlı mod § Varsayılan 1000 yerine en yaygın 100 portu tarar.
-nmap --top-ports 20 {T} § En popüler N port § En sık açık bulunan 20 portu tarar.
-nmap -r {T} § Sıralı port taraması § Portları rastgele değil, küçükten büyüğe sırayla tarar.
-nmap --port-ratio 0.1 {T} § Port oranı § Açık bulunma oranı %10'dan yüksek olan portları tarar.
-nmap --exclude-ports 25,135-139 {T} § Port hariç tut § Belirtilen portları taramaz.
-# Servis & Versiyon § Portta hangi yazılım, hangi sürüm çalışıyor?
-nmap -sV {T} § Versiyon tespiti § Açık portlarda çalışan servisin adını ve sürümünü bulur.
-nmap -sV --version-intensity 5 {T} § Versiyon yoğunluğu § 0 (hafif) ile 9 (tüm problar) arası yoğunluk seçer. Varsayılan 7.
-nmap -sV --version-light {T} § Hafif versiyon tespiti § Yoğunluk 2: daha hızlı, biraz daha az isabetli.
-nmap -sV --version-all {T} § Tam versiyon tespiti § Yoğunluk 9: tüm problar denenir; en isabetli ama yavaş.
-nmap -sV --version-trace {T} § Versiyon izleme § Versiyon tespiti sırasında olanları ayrıntılı gösterir.
-nmap -sV --allports {T} § Tüm portlarda versiyon § Normalde atlanan portlar (ör. 9100) dahil hepsinde versiyon tespiti yapar.
-# İşletim Sistemi § TCP/IP parmak izi ile OS tahmini
-nmap -O {T} § OS tespiti § TCP/IP parmak izinden hedefin işletim sistemini tahmin eder. § R
-nmap -O --osscan-limit {T} § OS tespitini sınırla § Sadece en az bir açık ve bir kapalı portu olan hedeflerde dener. § R
-nmap -O --osscan-guess {T} § Agresif OS tahmini § Kesin eşleşme yoksa en yakın tahminleri yüzdeleriyle gösterir. § R
-nmap -O --max-os-tries 1 {T} § OS deneme sayısı § OS tespitini en fazla 1 kez dener; hızlandırır. § R
-nmap -A {T} § Agresif tarama § OS tespiti + versiyon + varsayılan scriptler + traceroute bir arada. § R
-# NSE Scriptleri § Nmap Script Engine ile ayrıntılı denetim
-nmap -sC {T} § Varsayılan scriptler § --script=default ile aynı; güvenli bilgi toplama scriptlerini çalıştırır.
-nmap --script safe {T} § Güvenli scriptler § Hedefe zarar vermeyecek "safe" kategorisindeki tüm scriptler.
-nmap --script discovery {T} § Keşif scriptleri § Ağ ve servisler hakkında ek bilgi toplayan "discovery" kategorisi.
-nmap -sV --script vuln {T} § Zafiyet kontrolü § Bilinen açıkları kontrol eden scriptler. Sadece kendi sistemlerinde kullan.
-nmap --script banner {T} § Banner yakalama § Açık portlara bağlanıp servisin karşılama mesajını okur.
-nmap -p 80,443 --script http-title {T} § Web sayfa başlığı § Web sunucusunun ana sayfa başlığını gösterir.
-nmap -p 80,443 --script http-headers {T} § HTTP başlıkları § Sunucunun döndürdüğü HTTP yanıt başlıklarını listeler.
-nmap -p 80,443 --script http-methods {T} § HTTP metotları § Desteklenen metotları (GET, POST, PUT, DELETE…) ve riskli olanları gösterir.
-nmap -p 80 --script http-enum {T} § Web dizin keşfi § Bilinen yönetim panelleri ve dizinleri arar.
-nmap -p 80,443 --script http-robots.txt {T} § robots.txt § robots.txt dosyasındaki gizlenmiş yolları listeler.
-nmap -p 443 --script ssl-cert {T} § SSL sertifikası § Sertifika sahibi, geçerlilik tarihleri ve imza bilgisi.
-nmap -p 443 --script ssl-enum-ciphers {T} § TLS şifre takımları § Desteklenen TLS sürümleri ve şifreler, A-F notlarıyla.
-nmap -p 22 --script ssh2-enum-algos {T} § SSH algoritmaları § SSH sunucusunun desteklediği anahtar değişimi ve şifreleme algoritmaları.
-nmap -p 22 --script ssh-hostkey {T} § SSH host anahtarı § SSH sunucusunun açık anahtar parmak izlerini gösterir.
-nmap -p 21 --script ftp-anon {T} § Anonim FTP § FTP sunucusunun anonim girişe izin verip vermediğini kontrol eder.
-nmap -p 445 --script smb-os-discovery {T} § SMB sistem bilgisi § SMB üzerinden bilgisayar adı, etki alanı ve OS bilgisi.
-nmap -p 445 --script smb-protocols {T} § SMB protokolleri § Desteklenen SMB sürümleri (SMBv1 açık mı?).
-nmap -p 3306 --script mysql-info {T} § MySQL bilgisi § MySQL sunucu sürümü ve yetenekleri.
-nmap -p 3389 --script rdp-enum-encryption {T} § RDP şifreleme § Uzak Masaüstü sunucusunun güvenlik katmanı ve şifreleme seviyesi.
-nmap -sU -p 161 --script snmp-info {T} § SNMP bilgisi § SNMP üzerinden cihaz bilgisi (UDP). § R
-nmap --script dns-brute {T} § Alt alan adı keşfi § Yaygın isimleri deneyerek alan adının alt alan adlarını bulur.
-nmap --script whois-domain {T} § WHOIS (alan adı) § Alan adının kayıt bilgilerini sorgular.
-nmap --script whois-ip {T} § WHOIS (IP) § IP bloğunun sahibi ve kayıt bilgileri.
-nmap -p 80 --script http-title --script-args http.useragent=iskorpit {T} § Script argümanı § --script-args ile scriptlere parametre geçirir (ör. özel User-Agent).
-nmap --script-help http-title § Script yardımı § Bir scriptin ne yaptığını ve argümanlarını gösterir.
-nmap -p 80 --script http-title --script-trace {T} § Script izleme § Scriptlerin gönderip aldığı tüm verileri gösterir.
-nmap --script-updatedb § Script veritabanını güncelle § Yeni eklenen scriptlerin tanınması için veritabanını yeniler.
-ls $PREFIX/share/nmap/scripts | grep http § Scriptleri listele (Termux) § Termux'ta yüklü NSE scriptlerini listeler, grep ile süzer.
-# Zamanlama & Performans § Hız, sabır ve ağ yükü dengesi
-nmap -T0 {T} § T0 – Paranoyak § Problar arasında 5 dakika bekler. IDS testleri için; çok yavaş.
-nmap -T1 {T} § T1 – Sinsi § Problar arasında 15 saniye bekler.
-nmap -T2 {T} § T2 – Kibar § Ağı yormamak için yavaşlar (0,4 sn bekleme).
-nmap -T3 {T} § T3 – Normal § Varsayılan zamanlama.
-nmap -T4 {T} § T4 – Agresif § Hızlı ve güvenilir ağlar için önerilir.
-nmap -T5 {T} § T5 – Çılgın § Çok hızlı; isabet kaybı olabilir.
-nmap --host-timeout 5m {T} § Host zaman aşımı § Bir hedefte 5 dakikadan fazla oyalanmaz.
-nmap --min-rate 300 {T} § Minimum hız § Saniyede en az 300 paket gönderir.
-nmap --max-rate 50 {T} § Maksimum hız § Saniyede en fazla 50 paket; ağı yormamak için.
-nmap --max-retries 2 {T} § Tekrar deneme § Yanıt gelmeyen portları en fazla 2 kez yeniden dener.
-nmap --scan-delay 1s {T} § Prob gecikmesi § Her prob arasında 1 saniye bekler (hız sınırlı sistemler için).
-nmap --min-hostgroup 64 192.168.1.0/24 § Paralel host grubu § Aynı anda en az 64 hostu birlikte tarar.
-nmap --min-parallelism 20 {T} § Paralel prob § Aynı anda en az 20 prob gönderir.
-nmap --max-rtt-timeout 300ms {T} § Maks. RTT zaman aşımı § Bir prob yanıtı için en fazla 300 ms bekler.
-nmap --initial-rtt-timeout 150ms {T} § Başlangıç RTT § İlk tahmini yanıt süresini belirler.
-# Güvenlik Duvarı / IDS Testi § Kendi güvenlik duvarı ve IDS kurallarını sınamak için
-nmap -f {T} § Paket parçalama § TCP başlığını 8 baytlık parçalara böler; parçaları birleştirmeyen filtreleri test eder. § R
-nmap --mtu 24 {T} § Özel MTU § Parça boyutunu belirler (8'in katı olmalı). § R
-nmap -D RND:5 {T} § Sahte kaynaklar (decoy) § Taramayı 5 rastgele sahte IP arasına karıştırır; IDS kayıtlarını test eder. § R
-nmap -S 192.168.1.50 -e wlan0 -Pn {T} § Kaynak IP belirle § Paketlerde farklı kaynak IP kullanır; yanıtlar o IP'ye gider. § R
-nmap -e wlan0 {T} § Ağ arayüzü seç § Taramayı belirtilen arayüzden (wlan0, rmnet0…) yapar. § R
-nmap -g 53 {T} § Kaynak port § Paketleri 53 (DNS) kaynak portundan gönderir; gevşek kuralları ortaya çıkarır. § R
-nmap --data-length 25 {T} § Rastgele veri ekle § Paketlere 25 bayt rastgele veri ekler; imza tabanlı tespiti sınar. § R
-nmap --ttl 64 {T} § IP TTL § Giden paketlerin TTL değerini ayarlar. § R
-nmap --spoof-mac 0 {T} § MAC sahteleme § Rastgele MAC adresi kullanır (sadece yerel ağda anlamlı). § R
-nmap --badsum {T} § Hatalı checksum § Bozuk sağlama toplamlı paketler; yanıt gelirse aradaki cihaz paketleri doğrulamıyordur. § R
-nmap --proxies socks4://127.0.0.1:9050 -sT -Pn {T} § Proxy üzerinden § Bağlantıları SOCKS4/HTTP proxy üzerinden yapar (sadece connect taraması).
-nmap --randomize-hosts 192.168.1.0/24 § Hedef sırasını karıştır § Hostları sırayla değil rastgele sırayla tarar.
-# Çıktı & Raporlama § Sonuçları kaydet, filtrele, ayrıntılandır
-nmap -oN sonuc.txt {T} § Normal çıktı (.txt) § Ekrandaki sonucu metin dosyasına kaydeder.
-nmap -oX sonuc.xml {T} § XML çıktı § Diğer araçlara aktarmak için XML olarak kaydeder.
-nmap -oG sonuc.gnmap {T} § Grep'lenebilir çıktı § Her host tek satır; grep/awk ile işlemesi kolay.
-nmap -oA tarama {T} § Tüm formatlar § tarama.nmap, tarama.xml ve tarama.gnmap dosyalarını birlikte oluşturur.
-nmap -v {T} § Ayrıntılı (-v) § Bulunan açık portları tarama sürerken gösterir.
-nmap -vv {T} § Çok ayrıntılı (-vv) § Daha da fazla ilerleme bilgisi.
-nmap -d {T} § Hata ayıklama § Teknik hata ayıklama çıktısı (-dd daha fazlası).
-nmap --reason {T} § Port durumu nedeni § Bir portun neden açık/kapalı sayıldığını (syn-ack, reset…) yazar.
-nmap --open {T} § Sadece açık portlar § Kapalı ve filtrelenmiş portları çıktıda göstermez.
-nmap --packet-trace {T} § Paket izleme § Gönderilen ve alınan her paketi gösterir.
-nmap --iflist § Arayüz ve rota listesi § Nmap'in gördüğü ağ arayüzlerini ve yönlendirme tablosunu listeler.
-nmap --append-output -oN sonuc.txt {T} § Dosyaya ekle § Dosyanın üzerine yazmak yerine sonuna ekler.
-nmap --resume tarama.gnmap § Taramaya devam et § Yarıda kalan taramayı -oN/-oG çıktısından kaldığı yerden sürdürür.
-nmap --stats-every 10s {T} § İlerleme raporu § Her 10 saniyede bir ilerleme ve kalan süre tahmini.
-nmap --webxml -oX rapor.xml {T} § Web stilli XML § XML'e nmap.org stil sayfasını bağlar; tarayıcıda okunaklı açılır.
-grep "/open/" sonuc.gnmap § Açık portları süz § Grep'lenebilir çıktıdan açık portu olan satırları ayıklar.
-# Genel & Yardım § Sürüm, yardım ve yetki ayarları
-nmap --version § Nmap sürümü § Yüklü nmap sürümünü ve derleme bilgilerini gösterir.
-nmap -h § Yardım § Tüm seçeneklerin kısa özetini gösterir.
-nmap --unprivileged {T} § Yetkisiz mod § Ham soket kullanmaz; root'suz Termux için güvenli varsayılan.
-nmap --privileged {T} § Yetkili mod § Kullanıcının ham soket yetkisi olduğunu varsayar. § R
-nmap --send-eth {T} § Ethernet katmanından gönder § Paketleri ham ethernet çerçevesi olarak gönderir. § R
-nmap --send-ip {T} § IP katmanından gönder § Paketleri ham IP soketleriyle gönderir. § R
-nmap --datadir ~/nmap-veri {T} § Veri klasörü § nmap-services, scriptler vb. için özel klasör kullanır.
-# Hazır Senaryolar § Tek dokunuşla sık kullanılan denetimler
-nmap -T4 -F {T} § ⚡ Hızlı kontrol § En yaygın 100 portu hızlıca tarar.
-nmap -sn 192.168.1.0/24 § 📡 Wi-Fi'daki cihazlar § Ağındaki ayakta olan tüm cihazları listeler.
-nmap -sT -sV -p 21,22,23,53,80,443,8080 192.168.1.1 § 🛜 Modem denetimi § Modem/router üzerinde açık yönetim servislerini kontrol eder.
-nmap -sT -p 80,443,8080,8443 -sV --script http-title,http-headers,ssl-cert {T} § 🌐 Web sunucu denetimi § Web portları, sunucu sürümü, başlıklar ve sertifika tek seferde.
-nmap -sT -p 443 --script ssl-enum-ciphers,ssl-cert {T} § 🔒 TLS denetimi § Sertifika ve şifre takımlarını notlarıyla gösterir.
-nmap -sT -p 22 --script ssh2-enum-algos,ssh-hostkey {T} § 🔑 SSH denetimi § SSH algoritmaları ve host anahtarları.
-nmap -sT -p- -sV -T4 {T} § 🧭 Tam TCP + versiyon § 65535 portun tamamı ve servis sürümleri. Uzun sürer.
-nmap -sT -sV --script vuln {T} § 🛡️ Zafiyet taraması § Bilinen açıkların kontrolü. Sadece kendi sunucunda!
-nmap --unprivileged -sT -sV -sC -T4 {T} § 📱 Root'suz en iyi tarama § Termux'ta root olmadan alınabilecek en kapsamlı sonuç.
-nmap -sT --open -sV -oN rapor.txt {T} § 📝 Raporlu tarama § Sadece açık portları sürümleriyle rapor.txt dosyasına kaydeder.
-nmap -A -T4 {T} § 💀 Agresif tam analiz § OS, versiyon, script ve traceroute bir arada. § R
-# Termux Kurulum § Telefonda nmap'i çalıştırmak için gerekenler
-pkg update && pkg upgrade -y § Paketleri güncelle § Termux paket listesini ve kurulu paketleri günceller. İlk iş bu.
-pkg install nmap -y § Nmap kur § Nmap'i ve NSE scriptlerini Termux'a kurar.
-nmap --version § Kurulumu doğrula § Nmap doğru kurulduysa sürüm bilgisini yazar.
-mkdir -p ~/.termux && echo "allow-external-apps=true" >> ~/.termux/termux.properties && termux-reload-settings § Dış komut iznini aç § Bu uygulamanın Termux'a komut gönderebilmesi için gerekli. Termux'a elle yapıştır.
-termux-setup-storage § Depolama izni § Raporları telefon hafızasına (~/storage) kaydedebilmek için.
-cp rapor.txt ~/storage/downloads/ § Raporu İndirilenler'e kopyala § Termux'taki rapor dosyasını telefonun İndirilenler klasörüne kopyalar.
-pkg install tsu -y § tsu kur (root'lu cihaz) § Root'lu cihazlarda sudo komutunu sağlar; Ayarlar'daki Root modu bunu kullanır.
-ls $PREFIX/share/nmap/scripts | wc -l § Script sayısı § Yüklü NSE script sayısını gösterir.
+/* ───────── Command list (language-independent) ─────────
+   "#" starts a category · " § R" = needs root · {T} = target */
+const BASE = `
+#
+nmap 192.168.1.1
+nmap {T}
+nmap 192.168.1.1 192.168.1.20
+nmap 192.168.1.1,5,10
+nmap 192.168.1.1-50
+nmap 192.168.1.0/24
+nmap '192.168.1.*'
+nmap -iL targets.txt
+nmap 192.168.1.0/24 --exclude 192.168.1.1
+nmap 192.168.1.0/24 --excludefile exclude.txt
+nmap -6 {T}
+#
+nmap -sL 192.168.1.0/24
+nmap -sn 192.168.1.0/24
+nmap -Pn {T}
+nmap -sn -PS22,80,443 {T}
+nmap -sn -PA80,443 {T} § R
+nmap -sn -PU53,161 {T} § R
+nmap -sn -PY80 {T} § R
+nmap -sn -PE {T} § R
+nmap -sn -PP {T} § R
+nmap -sn -PM {T} § R
+nmap -sn -PO {T} § R
+nmap -sn -PR 192.168.1.0/24 § R
+nmap -sn --disable-arp-ping 192.168.1.0/24 § R
+nmap -n {T}
+nmap -R {T}
+nmap --dns-servers 1.1.1.1,8.8.8.8 {T}
+nmap --system-dns {T}
+nmap --traceroute {T} § R
+#
+nmap -sS {T} § R
+nmap -sT {T}
+nmap -sU {T} § R
+nmap -sS -sU -p U:53,161,T:22,80,443 {T} § R
+nmap -sA {T} § R
+nmap -sW {T} § R
+nmap -sM {T} § R
+nmap -sN {T} § R
+nmap -sF {T} § R
+nmap -sX {T} § R
+nmap --scanflags SYNURG {T} § R
+nmap -sY {T} § R
+nmap -sZ {T} § R
+nmap -sO {T} § R
+#
+nmap -p 22 {T}
+nmap -p 22,80,443 {T}
+nmap -p 1-1000 {T}
+nmap -p- {T}
+nmap -p http,https,ssh {T}
+nmap -sU -sS -p U:53,T:21-25,80 {T} § R
+nmap -F {T}
+nmap --top-ports 20 {T}
+nmap -r {T}
+nmap --port-ratio 0.1 {T}
+nmap --exclude-ports 25,135-139 {T}
+#
+nmap -sV {T}
+nmap -sV --version-intensity 5 {T}
+nmap -sV --version-light {T}
+nmap -sV --version-all {T}
+nmap -sV --version-trace {T}
+nmap -sV --allports {T}
+#
+nmap -O {T} § R
+nmap -O --osscan-limit {T} § R
+nmap -O --osscan-guess {T} § R
+nmap -O --max-os-tries 1 {T} § R
+nmap -A {T} § R
+#
+nmap -sC {T}
+nmap --script safe {T}
+nmap --script discovery {T}
+nmap -sV --script vuln {T}
+nmap --script banner {T}
+nmap -p 80,443 --script http-title {T}
+nmap -p 80,443 --script http-headers {T}
+nmap -p 80,443 --script http-methods {T}
+nmap -p 80 --script http-enum {T}
+nmap -p 80,443 --script http-robots.txt {T}
+nmap -p 443 --script ssl-cert {T}
+nmap -p 443 --script ssl-enum-ciphers {T}
+nmap -p 22 --script ssh2-enum-algos {T}
+nmap -p 22 --script ssh-hostkey {T}
+nmap -p 21 --script ftp-anon {T}
+nmap -p 445 --script smb-os-discovery {T}
+nmap -p 445 --script smb-protocols {T}
+nmap -p 3306 --script mysql-info {T}
+nmap -p 3389 --script rdp-enum-encryption {T}
+nmap -sU -p 161 --script snmp-info {T} § R
+nmap --script dns-brute {T}
+nmap --script whois-domain {T}
+nmap --script whois-ip {T}
+nmap -p 80 --script http-title --script-args http.useragent=iskorpit {T}
+nmap --script-help http-title
+nmap -p 80 --script http-title --script-trace {T}
+nmap --script-updatedb
+ls $PREFIX/share/nmap/scripts | grep http
+#
+nmap -T0 {T}
+nmap -T1 {T}
+nmap -T2 {T}
+nmap -T3 {T}
+nmap -T4 {T}
+nmap -T5 {T}
+nmap --host-timeout 5m {T}
+nmap --min-rate 300 {T}
+nmap --max-rate 50 {T}
+nmap --max-retries 2 {T}
+nmap --scan-delay 1s {T}
+nmap --min-hostgroup 64 192.168.1.0/24
+nmap --min-parallelism 20 {T}
+nmap --max-rtt-timeout 300ms {T}
+nmap --initial-rtt-timeout 150ms {T}
+#
+nmap -f {T} § R
+nmap --mtu 24 {T} § R
+nmap -D RND:5 {T} § R
+nmap -S 192.168.1.50 -e wlan0 -Pn {T} § R
+nmap -e wlan0 {T} § R
+nmap -g 53 {T} § R
+nmap --data-length 25 {T} § R
+nmap --ttl 64 {T} § R
+nmap --spoof-mac 0 {T} § R
+nmap --badsum {T} § R
+nmap --proxies socks4://127.0.0.1:9050 -sT -Pn {T}
+nmap --randomize-hosts 192.168.1.0/24
+#
+nmap -oN results.txt {T}
+nmap -oX results.xml {T}
+nmap -oG results.gnmap {T}
+nmap -oA scan {T}
+nmap -v {T}
+nmap -vv {T}
+nmap -d {T}
+nmap --reason {T}
+nmap --open {T}
+nmap --packet-trace {T}
+nmap --iflist
+nmap --append-output -oN results.txt {T}
+nmap --resume scan.gnmap
+nmap --stats-every 10s {T}
+nmap --webxml -oX report.xml {T}
+grep "/open/" results.gnmap
+#
+nmap --version
+nmap -h
+nmap --unprivileged {T}
+nmap --privileged {T} § R
+nmap --send-eth {T} § R
+nmap --send-ip {T} § R
+nmap --datadir ~/nmap-data {T}
+#
+nmap -T4 -F {T}
+nmap -sn 192.168.1.0/24
+nmap -sT -sV -p 21,22,23,53,80,443,8080 192.168.1.1
+nmap -sT -p 80,443,8080,8443 -sV --script http-title,http-headers,ssl-cert {T}
+nmap -sT -p 443 --script ssl-enum-ciphers,ssl-cert {T}
+nmap -sT -p 22 --script ssh2-enum-algos,ssh-hostkey {T}
+nmap -sT -p- -sV -T4 {T}
+nmap -sT -sV --script vuln {T}
+nmap --unprivileged -sT -sV -sC -T4 {T}
+nmap -sT --open -sV -oN report.txt {T}
+nmap -A -T4 {T} § R
+#
+pkg update && pkg upgrade -y
+pkg install nmap -y
+nmap --version
+mkdir -p ~/.termux && echo "allow-external-apps=true" >> ~/.termux/termux.properties && termux-reload-settings
+termux-setup-storage
+cp report.txt ~/storage/downloads/
+pkg install tsu -y
+ls $PREFIX/share/nmap/scripts | wc -l
 `;
 
-/* ───────────── BAYRAK SÖZLÜĞÜ (terminal açıklaması için) ─────────────
-   [açıklama, argüman alır mı, root gerekir mi]                        */
-const F = {
-'-sS':['TCP SYN (yarı açık) tarama',0,1],'-sT':['TCP connect tarama — root gerekmez',0,0],'-sU':['UDP tarama',0,1],
-'-sA':['TCP ACK tarama (filtre haritası)',0,1],'-sW':['TCP Window tarama',0,1],'-sM':['TCP Maimon tarama',0,1],
-'-sN':['TCP Null tarama',0,1],'-sF':['TCP FIN tarama',0,1],'-sX':['TCP Xmas tarama',0,1],'-sY':['SCTP INIT tarama',0,1],
-'-sZ':['SCTP COOKIE-ECHO tarama',0,1],'-sO':['IP protokol taraması',0,1],'-sL':['Liste taraması — paket göndermez',0,0],
-'-sn':['Ping taraması — port taraması yok',0,0],'-sV':['Servis / versiyon tespiti',0,0],'-sC':['Varsayılan NSE scriptleri',0,0],
-'-Pn':['Host keşfini atla (hepsini ayakta say)',0,0],'-PS':['TCP SYN ping',0,0],'-PA':['TCP ACK ping',0,1],'-PU':['UDP ping',0,1],
-'-PY':['SCTP INIT ping',0,1],'-PE':['ICMP echo ping',0,1],'-PP':['ICMP timestamp ping',0,1],'-PM':['ICMP adres maskesi ping',0,1],
-'-PO':['IP protokol ping',0,1],'-PR':['ARP ping',0,1],'-n':['DNS çözümleme yapma',0,0],'-R':['Tüm hedeflere ters DNS',0,0],
-'-p':['Port(lar)',1,0],'-F':['Hızlı mod — en yaygın 100 port',0,0],'-r':['Portları sırayla tara',0,0],
-'-O':['İşletim sistemi tespiti',0,1],'-A':['Agresif: OS + versiyon + script + traceroute',0,1],
-'-T0':['Zamanlama: paranoyak (çok yavaş)',0,0],'-T1':['Zamanlama: sinsi',0,0],'-T2':['Zamanlama: kibar',0,0],
-'-T3':['Zamanlama: normal (varsayılan)',0,0],'-T4':['Zamanlama: agresif (hızlı)',0,0],'-T5':['Zamanlama: çılgın (en hızlı)',0,0],
-'-v':['Ayrıntılı çıktı',0,0],'-vv':['Çok ayrıntılı çıktı',0,0],'-d':['Hata ayıklama çıktısı',0,0],'-dd':['Daha fazla hata ayıklama',0,0],
-'-6':['IPv6 tarama',0,0],'-f':['Paket parçalama',0,1],'-D':['Sahte kaynak (decoy) IP\'ler',1,1],'-S':['Kaynak IP adresi',1,1],
-'-e':['Ağ arayüzü',1,1],'-g':['Kaynak port',1,1],'-oN':['Normal çıktıyı dosyaya yaz',1,0],'-oX':['XML çıktıyı dosyaya yaz',1,0],
-'-oG':['Grep\'lenebilir çıktı',1,0],'-oA':['Üç formatta birden kaydet',1,0],'-oS':['"Script kiddie" çıktısı (şaka formatı)',1,0],
-'-iL':['Hedefleri dosyadan oku',1,0],'-iR':['Rastgele hedef sayısı',1,0],'-h':['Yardım',0,0],'-V':['Sürüm bilgisi',0,0],
-'--top-ports':['En popüler N port',1,0],'--port-ratio':['Port açık olma oranı eşiği',1,0],'--exclude-ports':['Hariç tutulan portlar',1,0],
-'--exclude':['Hariç tutulan hedefler',1,0],'--excludefile':['Hariç tutulacak hedef dosyası',1,0],'--open':['Sadece açık portları göster',0,0],
-'--reason':['Port durumunun nedenini göster',0,0],'--packet-trace':['Tüm paketleri göster',0,0],'--iflist':['Arayüz ve rotaları listele',0,0],
-'--traceroute':['Hedefe giden yolu izle',0,1],'--script':['NSE script(ler)i',1,0],'--script-args':['Script argümanları',1,0],
-'--script-help':['Script yardımı',1,0],'--script-trace':['Script trafiğini göster',0,0],'--script-updatedb':['Script veritabanını güncelle',0,0],
-'--version-intensity':['Versiyon tespiti yoğunluğu (0-9)',1,0],'--version-light':['Hafif versiyon tespiti (2)',0,0],
-'--version-all':['Tam versiyon tespiti (9)',0,0],'--version-trace':['Versiyon tespitini izle',0,0],'--allports':['Tüm portlarda versiyon tespiti',0,0],
-'--osscan-limit':['OS tespitini uygun hedeflerle sınırla',0,1],'--osscan-guess':['Agresif OS tahmini',0,1],'--fuzzy':['Agresif OS tahmini',0,1],
-'--max-os-tries':['OS tespiti deneme sayısı',1,1],'--host-timeout':['Host başına zaman aşımı',1,0],'--min-rate':['Saniyede en az paket',1,0],
-'--max-rate':['Saniyede en fazla paket',1,0],'--max-retries':['En fazla tekrar deneme',1,0],'--scan-delay':['Problar arası gecikme',1,0],
-'--max-scan-delay':['En fazla prob gecikmesi',1,0],'--min-hostgroup':['En az paralel host grubu',1,0],'--max-hostgroup':['En fazla paralel host grubu',1,0],
-'--min-parallelism':['En az paralel prob',1,0],'--max-parallelism':['En fazla paralel prob',1,0],'--min-rtt-timeout':['En az RTT zaman aşımı',1,0],
-'--max-rtt-timeout':['En fazla RTT zaman aşımı',1,0],'--initial-rtt-timeout':['Başlangıç RTT zaman aşımı',1,0],'--mtu':['Parça boyutu (MTU)',1,1],
-'--source-port':['Kaynak port',1,1],'--data-length':['Pakete rastgele veri ekle',1,1],'--ttl':['IP TTL değeri',1,1],'--spoof-mac':['Sahte MAC adresi',1,1],
-'--badsum':['Hatalı checksum gönder',0,1],'--proxies':['Proxy zinciri',1,0],'--randomize-hosts':['Hedef sırasını karıştır',0,0],
-'--dns-servers':['Özel DNS sunucuları',1,0],'--system-dns':['Sistem DNS çözücüsü',0,0],'--disable-arp-ping':['ARP ping kapalı',0,0],
-'--scanflags':['Özel TCP bayrakları',1,1],'--append-output':['Çıktıyı dosyanın sonuna ekle',0,0],'--resume':['Yarıda kalan taramayı sürdür',1,0],
-'--stats-every':['Periyodik ilerleme raporu',1,0],'--webxml':['XML\'e nmap.org stil sayfası bağla',0,0],'--stylesheet':['XML için XSL stil sayfası',1,0],
-'--no-stylesheet':['XML\'de stil sayfası yok',0,0],'--privileged':['Ham soket yetkisi var say',0,1],'--unprivileged':['Ham soket kullanma',0,0],
-'--send-eth':['Ethernet katmanından gönder',0,1],'--send-ip':['IP katmanından gönder',0,1],'--datadir':['Özel nmap veri klasörü',1,0],
-'--version':['Sürüm bilgisi',0,0],'--help':['Yardım',0,0]
+/* flag → [reference command (its translated title is the explanation) or @ui-key, takes argument, needs root] */
+const FL = {
+'-sS':['nmap -sS {T}',0,1],'-sT':['nmap -sT {T}',0,0],'-sU':['nmap -sU {T}',0,1],'-sA':['nmap -sA {T}',0,1],'-sW':['nmap -sW {T}',0,1],
+'-sM':['nmap -sM {T}',0,1],'-sN':['nmap -sN {T}',0,1],'-sF':['nmap -sF {T}',0,1],'-sX':['nmap -sX {T}',0,1],'-sY':['nmap -sY {T}',0,1],
+'-sZ':['nmap -sZ {T}',0,1],'-sO':['nmap -sO {T}',0,1],'-sL':['nmap -sL 192.168.1.0/24',0,0],'-sn':['nmap -sn 192.168.1.0/24',0,0],
+'-sV':['nmap -sV {T}',0,0],'-sC':['nmap -sC {T}',0,0],'-Pn':['nmap -Pn {T}',0,0],'-PS':['nmap -sn -PS22,80,443 {T}',0,0],
+'-PA':['nmap -sn -PA80,443 {T}',0,1],'-PU':['nmap -sn -PU53,161 {T}',0,1],'-PY':['nmap -sn -PY80 {T}',0,1],'-PE':['nmap -sn -PE {T}',0,1],
+'-PP':['nmap -sn -PP {T}',0,1],'-PM':['nmap -sn -PM {T}',0,1],'-PO':['nmap -sn -PO {T}',0,1],'-PR':['nmap -sn -PR 192.168.1.0/24',0,1],
+'-n':['nmap -n {T}',0,0],'-R':['nmap -R {T}',0,0],'-p':['@t_ports',1,0],'-F':['nmap -F {T}',0,0],'-r':['nmap -r {T}',0,0],
+'-O':['nmap -O {T}',0,1],'-A':['nmap -A {T}',0,1],'-T0':['nmap -T0 {T}',0,0],'-T1':['nmap -T1 {T}',0,0],'-T2':['nmap -T2 {T}',0,0],
+'-T3':['nmap -T3 {T}',0,0],'-T4':['nmap -T4 {T}',0,0],'-T5':['nmap -T5 {T}',0,0],'-v':['nmap -v {T}',0,0],'-vv':['nmap -vv {T}',0,0],
+'-d':['nmap -d {T}',0,0],'-dd':['nmap -d {T}',0,0],'-6':['nmap -6 {T}',0,0],'-f':['nmap -f {T}',0,1],'-D':['nmap -D RND:5 {T}',1,1],
+'-S':['nmap -S 192.168.1.50 -e wlan0 -Pn {T}',1,1],'-e':['nmap -e wlan0 {T}',1,1],'-g':['nmap -g 53 {T}',1,1],
+'-oN':['nmap -oN results.txt {T}',1,0],'-oX':['nmap -oX results.xml {T}',1,0],'-oG':['nmap -oG results.gnmap {T}',1,0],'-oA':['nmap -oA scan {T}',1,0],
+'-iL':['nmap -iL targets.txt',1,0],'-h':['nmap -h',0,0],'-V':['nmap --version',0,0],
+'--top-ports':['nmap --top-ports 20 {T}',1,0],'--port-ratio':['nmap --port-ratio 0.1 {T}',1,0],'--exclude-ports':['nmap --exclude-ports 25,135-139 {T}',1,0],
+'--exclude':['nmap 192.168.1.0/24 --exclude 192.168.1.1',1,0],'--excludefile':['nmap 192.168.1.0/24 --excludefile exclude.txt',1,0],
+'--open':['nmap --open {T}',0,0],'--reason':['nmap --reason {T}',0,0],'--packet-trace':['nmap --packet-trace {T}',0,0],'--iflist':['nmap --iflist',0,0],
+'--traceroute':['nmap --traceroute {T}',0,1],'--script':['@t_script',1,0],
+'--script-args':['nmap -p 80 --script http-title --script-args http.useragent=iskorpit {T}',1,0],'--script-help':['nmap --script-help http-title',1,0],
+'--script-trace':['nmap -p 80 --script http-title --script-trace {T}',0,0],'--script-updatedb':['nmap --script-updatedb',0,0],
+'--version-intensity':['nmap -sV --version-intensity 5 {T}',1,0],'--version-light':['nmap -sV --version-light {T}',0,0],
+'--version-all':['nmap -sV --version-all {T}',0,0],'--version-trace':['nmap -sV --version-trace {T}',0,0],'--allports':['nmap -sV --allports {T}',0,0],
+'--osscan-limit':['nmap -O --osscan-limit {T}',0,1],'--osscan-guess':['nmap -O --osscan-guess {T}',0,1],'--fuzzy':['nmap -O --osscan-guess {T}',0,1],
+'--max-os-tries':['nmap -O --max-os-tries 1 {T}',1,1],'--host-timeout':['nmap --host-timeout 5m {T}',1,0],'--min-rate':['nmap --min-rate 300 {T}',1,0],
+'--max-rate':['nmap --max-rate 50 {T}',1,0],'--max-retries':['nmap --max-retries 2 {T}',1,0],'--scan-delay':['nmap --scan-delay 1s {T}',1,0],
+'--max-scan-delay':['@t_timing',1,0],'--min-hostgroup':['nmap --min-hostgroup 64 192.168.1.0/24',1,0],'--max-hostgroup':['@t_timing',1,0],
+'--min-parallelism':['nmap --min-parallelism 20 {T}',1,0],'--max-parallelism':['@t_timing',1,0],'--min-rtt-timeout':['@t_timing',1,0],
+'--max-rtt-timeout':['nmap --max-rtt-timeout 300ms {T}',1,0],'--initial-rtt-timeout':['nmap --initial-rtt-timeout 150ms {T}',1,0],
+'--mtu':['nmap --mtu 24 {T}',1,1],'--source-port':['nmap -g 53 {T}',1,1],'--data-length':['nmap --data-length 25 {T}',1,1],'--ttl':['nmap --ttl 64 {T}',1,1],
+'--spoof-mac':['nmap --spoof-mac 0 {T}',1,1],'--badsum':['nmap --badsum {T}',0,1],'--proxies':['nmap --proxies socks4://127.0.0.1:9050 -sT -Pn {T}',1,0],
+'--randomize-hosts':['nmap --randomize-hosts 192.168.1.0/24',0,0],'--dns-servers':['nmap --dns-servers 1.1.1.1,8.8.8.8 {T}',1,0],
+'--system-dns':['nmap --system-dns {T}',0,0],'--disable-arp-ping':['nmap -sn --disable-arp-ping 192.168.1.0/24',0,0],'--scanflags':['nmap --scanflags SYNURG {T}',1,1],
+'--append-output':['nmap --append-output -oN results.txt {T}',0,0],'--resume':['nmap --resume scan.gnmap',1,0],'--stats-every':['nmap --stats-every 10s {T}',1,0],
+'--webxml':['nmap --webxml -oX report.xml {T}',0,0],'--privileged':['nmap --privileged {T}',0,1],'--unprivileged':['nmap --unprivileged {T}',0,0],
+'--send-eth':['nmap --send-eth {T}',0,1],'--send-ip':['nmap --send-ip {T}',0,1],'--datadir':['nmap --datadir ~/nmap-data {T}',1,0],
+'--version':['nmap --version',0,0],'--help':['nmap -h',0,0]
 };
 const NO_TARGET = ['-h','--help','-V','--version','--iflist','--script-help','--script-updatedb','--resume','-iL'];
 const SCRIPTS = ['default','safe','vuln','discovery','banner','http-title','http-headers','http-methods','http-enum','http-robots.txt','ssl-cert','ssl-enum-ciphers','ssh2-enum-algos','ssh-hostkey','ftp-anon','smb-os-discovery','smb-protocols','mysql-info','rdp-enum-encryption','snmp-info','dns-brute','whois-domain','whois-ip'];
 
-/* ───────────── yardımcılar ───────────── */
+/* ───────── helpers ───────── */
 const A = (window.Android && typeof window.Android.runInTermux === 'function') ? window.Android : null;
 const $ = s => document.querySelector(s);
 const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
@@ -580,67 +555,106 @@ const IC = {
   play:'<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>'
 };
 
+/* ───────── languages ───────── */
+const LANGS = I18N.L;
+function pickLang(){
+  const s = store.get('lang', null); if(s && LANGS[s]) return s;
+  const nav = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for(const l of nav){ const c = String(l).toLowerCase().split(/[-_]/)[0]; if(LANGS[c]) return c; }
+  return 'en';
+}
+let LANG = pickLang();
+function t(k, v){
+  const L = LANGS[LANG], E = LANGS.en;
+  let s = (L && L.ui && L.ui[k] != null) ? L.ui[k] : (E.ui[k] != null ? E.ui[k] : k);
+  if(v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] != null ? v[x] : m);
+  return s;
+}
+function parseLang(code){
+  const L = LANGS[code]; if(!L) return null; if(L._p) return L._p;
+  const cats = [], items = [];
+  (L.data || '').trim().split('\n').forEach(line => {
+    line = line.trim(); if(!line) return;
+    if(line[0] === '#'){ const p = line.slice(1).split('§').map(s => s.trim()); cats.push(p); items.push([]); }
+    else if(items.length){ items[items.length-1].push(line.split('§').map(s => s.trim())); }
+  });
+  return (L._p = {cats, items});
+}
+
+/* ───────── catalogue ───────── */
 let TARGET = store.get('target', 'scanme.nmap.org');
 let ROOT = store.get('root', false);
 let curCat = -1, curView = 'cmds', pendingRun = null;
-const T = () => TARGET || 'HEDEF';
+const T = () => TARGET || t('target_word');
 const fill = c => c.split('{T}').join(T());
-
-/* ───────────── katalog ayrıştırma ───────────── */
 const CATS = [], CMDS = [];
-DATA.trim().split('\n').forEach(line => {
+BASE.trim().split('\n').forEach(line => {
   line = line.trim(); if(!line) return;
-  if(line[0] === '#'){ const p = line.slice(1).split('§').map(s => s.trim()); CATS.push({n:p[0], d:p[1]||'', count:0}); return; }
+  if(line === '#'){ CATS.push({n:'', d:'', count:0}); return; }
   const p = line.split('§').map(s => s.trim());
-  const c = {i:CMDS.length, c:CATS.length-1, cmd:p[0], t:p[1], d:p[2]||'', r:p[3]==='R'};
-  c.s = (c.cmd+' '+c.t+' '+c.d).toLocaleLowerCase('tr');
+  const c = {i:CMDS.length, c:CATS.length-1, k:CATS[CATS.length-1].count, cmd:p[0], r:p[1] === 'R', t:'', d:'', s:''};
   CATS[c.c].count++; CMDS.push(c);
 });
-
-/* ───────────── toast / kopyala / Termux ───────────── */
-let tTimer;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tTimer); tTimer = setTimeout(() => t.classList.remove('on'), 2300); }
-function fallbackCopy(t){
-  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-  document.body.appendChild(ta); ta.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove();
-  toast(ok ? 'Kopyalandı' : 'Kopyalanamadı — elle seç');
+const CMD_BY_TEXT = {}; CMDS.forEach(c => { if(!(c.cmd in CMD_BY_TEXT)) CMD_BY_TEXT[c.cmd] = c; });
+function applyCatalogLang(){
+  const P = parseLang(LANG), E = parseLang('en');
+  CATS.forEach((cat, ci) => {
+    const pc = P && P.cats[ci], ec = E.cats[ci] || ['', ''];
+    cat.n = (pc && pc[0]) || ec[0]; cat.d = (pc && pc[1]) || ec[1] || '';
+    const ok = P && P.items[ci] && P.items[ci].length === cat.count;
+    CMDS.filter(c => c.c === ci).forEach(c => {
+      const tr = ok ? P.items[ci][c.k] : E.items[ci][c.k];
+      const en = E.items[ci][c.k];
+      c.t = tr[0]; c.d = tr[1] || '';
+      c.s = (c.cmd + ' ' + c.t + ' ' + c.d + ' ' + en[0] + ' ' + (en[1]||'')).toLocaleLowerCase(LANG);
+    });
+  });
 }
-function copy(t){
-  if(A){ try{ A.copy(t); toast('Kopyalandı'); return; }catch(e){} }
-  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(() => toast('Kopyalandı'), () => fallbackCopy(t)); }
-  else fallbackCopy(t);
+function flagDesc(key){
+  const f = FL[key]; if(!f) return null;
+  if(f[0][0] === '@') return t(f[0].slice(1));
+  const c = CMD_BY_TEXT[f[0]]; return c ? c.t : key;
+}
+
+/* ───────── toast / copy / Termux ───────── */
+let tTimer;
+function toast(msg){ const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(tTimer); tTimer = setTimeout(() => el.classList.remove('on'), 2400); }
+function fallbackCopy(s){
+  const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove();
+  toast(ok ? t('copied') : t('copy_fail'));
+}
+function copy(s){
+  if(A){ try{ A.copy(s); toast(t('copied')); return; }catch(e){} }
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(s).then(() => toast(t('copied')), () => fallbackCopy(s)); }
+  else fallbackCopy(s);
 }
 function withRoot(cmd){ return (ROOT && /^nmap\b/.test(cmd)) ? 'sudo ' + cmd : cmd; }
 function termuxStatus(){ if(!A) return 'web'; try{ return A.termuxStatus(); }catch(e){ return 'web'; } }
 function run(cmd){
   const c = withRoot(cmd);
-  if(!A){ copy(c); setTimeout(() => toast('Web modu: komut kopyalandı → Termux\'a yapıştır'), 900); return 'web'; }
+  if(!A){ copy(c); setTimeout(() => toast(t('web_copied')), 900); return 'web'; }
   let r; try{ r = A.runInTermux(c); }catch(e){ r = String(e); }
-  if(r === 'ok') toast('▶ Termux\'ta çalışıyor…');
-  else if(r === 'noperm'){ pendingRun = c; A.requestTermuxPermission(); toast('Termux izni gerekli — izin ver'); }
-  else if(r === 'missing'){ toast('Termux kurulu değil — Kurulum sekmesine bak'); go('setup'); }
-  else { copy(c); toast('Hata: ' + r); }
+  if(r === 'ok') toast(t('running'));
+  else if(r === 'noperm'){ pendingRun = c; A.requestTermuxPermission(); toast(t('need_perm')); }
+  else if(r === 'missing'){ toast(t('no_termux')); go('setup'); }
+  else { copy(c); toast(t('error') + ': ' + r); }
   refreshStatus(); return r;
 }
 window.onTermuxPerm = function(granted){
   refreshStatus();
-  if(granted && pendingRun && A){ const c = pendingRun; pendingRun = null; const r = A.runInTermux(c); toast(r === 'ok' ? '▶ Termux\'ta çalışıyor…' : 'Hata: ' + r); }
-  else if(!granted){ pendingRun = null; toast('İzin verilmedi'); }
+  if(granted && pendingRun && A){ const c = pendingRun; pendingRun = null; const r = A.runInTermux(c); toast(r === 'ok' ? t('running') : t('error') + ': ' + r); }
+  else if(!granted){ pendingRun = null; toast(t('perm_denied')); }
 };
-const ST = {
-  ready:['TERMUX ✓','ok','Termux bağlı. "Çalıştır" dediğin komut doğrudan Termux\'ta açılır.'],
-  noperm:['İZİN GEREKLİ','warn','Termux kurulu ama bu uygulamaya izin verilmemiş. "İzin ver"e bas.'],
-  missing:['TERMUX YOK','bad','Termux bulunamadı. Aşağıdaki 1. adımdan kur.'],
-  web:['WEB MODU','','Tarayıcıda çalışıyorsun: "Çalıştır" komutu kopyalar, sen Termux\'a yapıştırırsın. Doğrudan çalıştırma APK sürümünde.']
-};
+const ST_CLS = {ready:'ok', noperm:'warn', missing:'bad', web:''};
 function refreshStatus(){
-  const s = ST[termuxStatus()] || ST.web;
-  const el = $('#stat'); el.textContent = s[0]; el.className = 'stat ' + s[1];
-  const big = $('#stBig'); big.className = 'st-big ' + s[1]; $('#stLbl').textContent = s[0]; $('#stTxt').textContent = s[2];
+  const s = termuxStatus(), cls = ST_CLS[s] != null ? ST_CLS[s] : '';
+  $('#stat').className = 'pill stat ' + cls; $('#statLbl').textContent = t('st_' + s + '_s');
+  $('#stBig').className = 'st-big ' + cls; $('#stLbl').textContent = t('st_' + s); $('#stTxt').textContent = t('st_' + s + '_t');
 }
 window.refreshStatus = refreshStatus;
 
-/* ───────────── görünüm geçişi ───────────── */
+/* ───────── views ───────── */
 const scrollMem = {};
 function go(v){
   if(v === curView) return;
@@ -654,9 +668,13 @@ function go(v){
   if(v === 'build') buildPreview();
   if(v === 'setup') refreshStatus();
 }
-window.onBack = function(){ if(curView !== 'cmds'){ go('cmds'); return true; } return false; };
+window.onBack = function(){
+  if($('#sheet').classList.contains('on')){ $('#sheet').classList.remove('on'); return true; }
+  if(curView !== 'cmds'){ go('cmds'); return true; }
+  return false;
+};
 
-/* ───────────── komut listesi ───────────── */
+/* ───────── command list ───────── */
 function hl(cmd){
   return cmd.split(' ').map(tok => {
     if(tok.indexOf('{T}') >= 0) return tok.split('{T}').map(esc).join('<span class="k-t">' + esc(T()) + '</span>');
@@ -671,16 +689,16 @@ function card(c){
     '<div class="ch"><span class="n">#' + pad(c.i+1, 3) + '</span><h3>' + esc(c.t) + '</h3>' + (c.r ? '<span class="bdg">ROOT</span>' : '') + '</div>' +
     '<div class="cmd"><span class="ps">$</span>' + hl(c.cmd) + '</div>' +
     (c.d ? '<p>' + esc(c.d) + '</p>' : '') +
-    '<div class="act"><button class="btn" data-a="copy">' + IC.copy + 'Kopyala</button><button class="btn tl" data-a="term">' + IC.term + 'Terminal</button><button class="btn pri" data-a="run">' + IC.play + 'Çalıştır</button></div>' +
+    '<div class="act"><button class="btn" data-a="copy">' + IC.copy + esc(t('copy')) + '</button><button class="btn tl" data-a="term">' + IC.term + esc(t('term')) + '</button><button class="btn pri" data-a="run">' + IC.play + esc(t('run')) + '</button></div>' +
     '</article>';
 }
 function renderChips(){
-  let h = '<button class="chip' + (curCat === -1 ? ' on' : '') + '" data-cat="-1">Tümü<em>' + CMDS.length + '</em></button>';
+  let h = '<button class="chip' + (curCat === -1 ? ' on' : '') + '" data-cat="-1">' + esc(t('all')) + '<em>' + CMDS.length + '</em></button>';
   CATS.forEach((c, i) => { h += '<button class="chip' + (curCat === i ? ' on' : '') + '" data-cat="' + i + '">' + esc(c.n) + '<em>' + c.count + '</em></button>'; });
   $('#chips').innerHTML = h;
 }
 function renderList(){
-  const q = $('#q').value.trim().toLocaleLowerCase('tr');
+  const q = $('#q').value.trim().toLocaleLowerCase(LANG);
   let h = '', shown = 0;
   CATS.forEach((cat, ci) => {
     if(curCat !== -1 && curCat !== ci) return;
@@ -690,7 +708,7 @@ function renderList(){
     if(cat.d) h += '<p class="catd">' + esc(cat.d) + '</p>';
     items.forEach(c => { shown++; h += card(c); });
   });
-  $('#list').innerHTML = shown ? h : '<div class="empty">"' + esc(q) + '" için sonuç yok.</div>';
+  $('#list').innerHTML = shown ? h : '<div class="empty">' + esc(t('no_results', {q:q})) + '</div>';
 }
 let rT;
 function setTarget(v, from){
@@ -699,7 +717,7 @@ function setTarget(v, from){
   clearTimeout(rT); rT = setTimeout(() => { renderList(); buildPreview(); }, 160);
 }
 
-/* ───────────── terminal ───────────── */
+/* ───────── terminal ───────── */
 const out = $('#out'), tin = $('#tin');
 let hist = store.get('hist', []), hIdx = hist.length, lastNmap = '';
 function println(html, cls){
@@ -708,7 +726,7 @@ function println(html, cls){
 }
 const scrollEnd = () => { out.scrollTop = out.scrollHeight; };
 const lk = (label, attr, val, cls) => '<a class="lk' + (cls ? ' ' + cls : '') + '" data-' + attr + '="' + esc(val) + '">' + label + '</a>';
-const runLinks = cmd => lk('▶ Termux\'ta çalıştır', 'run', cmd, 'run') + lk('⧉ kopyala', 'copy', cmd, 'cp');
+const runLinks = cmd => lk(esc(t('t_runlink')), 'run', cmd, 'run') + lk(esc(t('t_copylink')), 'copy', cmd, 'cp');
 
 function tokenize(s){
   const r = []; let cur = '', q = null, has = false;
@@ -728,108 +746,118 @@ function analyze(line){
   i++;
   const rows = [], targets = [], roots = [];
   for(; i < tk.length; i++){
-    const t = tk[i];
-    if(t.length > 1 && t[0] === '-'){
+    const tok = tk[i];
+    if(tok.length > 1 && tok[0] === '-'){
       let key = null, arg = null;
-      if(t.slice(0,2) === '--'){ const eq = t.indexOf('='); key = eq > 0 ? t.slice(0, eq) : t; if(eq > 0) arg = t.slice(eq+1); }
-      else if(F[t]) key = t;
-      else if(F[t.slice(0,3)]){ key = t.slice(0,3); arg = t.slice(3); }
-      else if(F[t.slice(0,2)]){ key = t.slice(0,2); arg = t.slice(2); }
-      if(!key || !F[key]){ rows.push([t, 'Bilinmeyen seçenek — yazımı kontrol et', 'u']); continue; }
-      const f = F[key];
+      if(tok.slice(0,2) === '--'){ const eq = tok.indexOf('='); key = eq > 0 ? tok.slice(0, eq) : tok; if(eq > 0) arg = tok.slice(eq+1); }
+      else if(FL[tok]) key = tok;
+      else if(FL[tok.slice(0,3)]){ key = tok.slice(0,3); arg = tok.slice(3); }
+      else if(FL[tok.slice(0,2)]){ key = tok.slice(0,2); arg = tok.slice(2); }
+      if(!key || !FL[key]){ rows.push([tok, t('t_unknown'), 'u']); continue; }
+      const f = FL[key];
       if(f[1] && !arg && i + 1 < tk.length) arg = tk[++i];
-      rows.push([key, f[0] + (arg ? '  → ' + arg : ''), '']);
+      rows.push([key, flagDesc(key) + (arg ? '  → ' + arg : ''), '']);
       if(f[2] && roots.indexOf(key) < 0) roots.push(key);
-    } else targets.push(t);
+    } else targets.push(tok);
   }
   const needT = !rows.some(r => NO_TARGET.indexOf(r[0]) >= 0);
   return {rows, targets, roots, needT};
 }
 function explain(line){
   const a = analyze(line);
-  if(!a){ println('<span class="amb">Bu bir nmap komutu değil.</span> ' + runLinks(line)); return; }
+  if(!a){ println('<span class="amb">' + esc(t('t_notnmap')) + '</span> ' + runLinks(line)); return; }
   lastNmap = line;
-  println('<span class="red b">┃ nmap analizi</span>');
+  println('<span class="red b">┃ ' + esc(t('t_analysis')) + '</span>');
   let h = '<div class="ex">';
-  if(!a.rows.length) h += '<code>(seçenek yok)</code><span class="mut">Varsayılan: en yaygın 1000 TCP portu</span>';
+  if(!a.rows.length) h += '<code>' + esc(t('t_noopts')) + '</code><span class="mut">' + esc(t('t_default')) + '</span>';
   a.rows.forEach(r => { h += '<code' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[0]) + '</code><span>' + esc(r[1]) + '</span>'; });
-  a.targets.forEach(t => { h += '<code class="h">hedef</code><span class="wh">' + esc(t) + '</span>'; });
+  a.targets.forEach(x => { h += '<code class="h">' + esc(t('t_target')) + '</code><span class="wh">' + esc(x) + '</span>'; });
   println(h + '</div>');
-  if(a.needT && !a.targets.length) println('<span class="amb">⚠ Hedef yok.</span> <span class="mut">Sonuna IP veya alan adı ekle — ör.</span> ' + lk(esc(line + ' ' + T()), 'fill', line + ' ' + T()));
-  if(a.roots.length) println('<span class="amb">⚠ Root gerekir:</span> ' + esc(a.roots.join(' ')) + (ROOT ? ' <span class="mut">(Root modu açık → sudo eklenecek)</span>' : ' <span class="mut">— root yoksa bunları çıkar, tarama tipi olarak -sT kullan</span>'));
+  if(a.needT && !a.targets.length) println('<span class="amb">' + esc(t('t_notarget')) + '</span> <span class="mut">' + esc(t('t_addtarget')) + '</span> ' + lk(esc(line + ' ' + T()), 'fill', line + ' ' + T()));
+  if(a.roots.length) println('<span class="amb">' + esc(t('t_needroot')) + '</span> ' + esc(a.roots.join(' ')) + ' <span class="mut">' + esc(ROOT ? t('t_rooton') : t('t_rootoff')) + '</span>');
   println(runLinks(line));
 }
-const HELP = [
-  ['help','Bu yardım ekranı'],['ls','Kategorileri listele'],['ls <no>','Kategorideki komutlar (ör. ls 3)'],
-  ['show <no>','Komut ayrıntısı (ör. show 31)'],['run <no|komut>','Termux\'ta çalıştır · tek başına: son nmap komutu'],
-  ['nmap …','Yazdığın nmap komutunu bayrak bayrak açıklar'],['ara <kelime>','Katalogda arama (ör. ara ssl)'],
-  ['hedef [x]','Hedefi göster / değiştir'],['root on|off','sudo modunu aç/kapat'],['setup','Termux kurulum komutları'],
-  ['status','Termux bağlantı durumu'],['history','Komut geçmişi'],['clear','Ekranı temizle'],
-  ['banner','Logoyu göster'],['exit','Komut listesine dön'],['<diğer>','Bilinmeyen her komut Termux\'a gönderilebilir']
-];
+function helpRows(){
+  return [['help','h_help'],['ls','h_ls'],['ls 3','h_lsn'],['show 31','h_show'],['run 31 | run','h_run'],['nmap …','h_nmap'],['search ssl','h_search'],
+    ['target 1.2.3.4','h_target'],['root on|off','h_root'],['lang en','h_lang'],['setup','h_setup'],['status','h_status'],['history','h_history'],
+    ['clear','h_clear'],['banner','h_banner'],['exit','h_exit'],['…','h_other']];
+}
 function banner(){
-  println('<span class="red b">██ İSKORPİT</span> <span class="teal b">NMAP TOOLS</span> <span class="mut">v1.0</span>');
-  println('<span class="mut">' + CMDS.length + ' komut · ' + CATS.length + ' kategori · Termux köprüsü</span>');
-  println('Başlamak için ' + lk('help', 'exec', 'help') + ' yaz. Bir nmap komutu yazarsan bayrakları tek tek açıklarım, sonra Termux\'ta çalıştırırsın.');
+  println('<span class="red b">██ İSKORPİT</span> <span class="teal b">NMAP TOOLS</span> <span class="mut">v1.1</span>');
+  println('<span class="mut">' + esc(t('t_banner2', {n:CMDS.length, m:CATS.length})) + '</span>');
+  println(esc(t('t_banner3')).replace('{help}', lk('help', 'exec', 'help')));
 }
 function listCmd(c){ return lk('#' + pad(c.i+1,3), 'exec', 'show ' + (c.i+1)) + ' ' + esc(fill(c.cmd)) + ' <span class="mut">· ' + esc(c.t) + '</span>' + (c.r ? ' <span class="amb">[root]</span>' : ''); }
 const cmdByNo = n => { const k = parseInt(n, 10); return (k >= 1 && k <= CMDS.length) ? CMDS[k-1] : null; };
+const ALIAS = {'yardım':'help','yardim':'help','hilfe':'help','aide':'help','pomoc':'help','aiuto':'help','?':'help',
+  'kategoriler':'ls','show':'show','cat':'show','göster':'show','run':'run','çalıştır':'run','calistir':'run',
+  'ara':'search','find':'search','suche':'search','cherche':'search','szukaj':'search','cerca':'search',
+  'hedef':'target','ziel':'target','cible':'target','cel':'target','obiettivo':'target',
+  'kurulum':'setup','durum':'status','geçmiş':'history','gecmis':'history','cls':'clear','temizle':'clear',
+  'açıkla':'explain','acikla':'explain','dil':'lang','sprache':'lang','langue':'lang','język':'lang','jezyk':'lang','lingua':'lang','language':'lang',
+  'çıkış':'exit','tarih':'date'};
 
 function exec(line){
   line = line.trim(); if(!line) return;
   if(hist[hist.length-1] !== line){ hist.push(line); if(hist.length > 60) hist = hist.slice(-60); store.set('hist', hist); }
   hIdx = hist.length;
   println('<span class="pp">iskorpit:~$</span> ' + esc(line), 'cmdl');
-  const tk = tokenize(line), c0 = (tk[0] || '').toLocaleLowerCase('tr'), rest = line.slice(line.indexOf(tk[0]) + tk[0].length).trim();
+  const tk = tokenize(line), raw = (tk[0] || '').toLocaleLowerCase(LANG), c0 = ALIAS[raw] || raw;
+  const rest = line.slice(line.indexOf(tk[0]) + tk[0].length).trim();
   switch(c0){
-    case 'help': case 'yardım': case 'yardim': case '?':
-      { let h = '<div class="ex">'; HELP.forEach(r => { h += '<code>' + esc(r[0]) + '</code><span>' + esc(r[1]) + '</span>'; }); println(h + '</div>'); } break;
-    case 'ls': case 'kategoriler':
-      if(!rest){ CATS.forEach((c, i) => println(lk('[' + pad(i+1,2) + ']', 'exec', 'ls ' + (i+1)) + ' ' + esc(c.n) + ' <span class="mut">(' + c.count + ')</span>')); println('<span class="mut">Bir kategoriye dokun ya da "ls 3" yaz.</span>'); }
-      else { const k = parseInt(rest, 10) - 1; if(!CATS[k]){ println('<span class="red">Kategori yok: ' + esc(rest) + '</span>'); break; }
+    case 'help':
+      { let h = '<div class="ex">'; helpRows().forEach(r => { h += '<code>' + esc(r[0]) + '</code><span>' + esc(t(r[1])) + '</span>'; }); println(h + '</div>'); } break;
+    case 'ls':
+      if(!rest){ CATS.forEach((c, i) => println(lk('[' + pad(i+1,2) + ']', 'exec', 'ls ' + (i+1)) + ' ' + esc(c.n) + ' <span class="mut">(' + c.count + ')</span>')); println('<span class="mut">' + esc(t('t_tapcat')) + '</span>'); }
+      else { const k = parseInt(rest, 10) - 1; if(!CATS[k]){ println('<span class="red">' + esc(t('t_nocat')) + ' ' + esc(rest) + '</span>'); break; }
         println('<span class="red b">┃ ' + esc(CATS[k].n) + '</span> <span class="mut">' + esc(CATS[k].d) + '</span>'); CMDS.filter(x => x.c === k).forEach(x => println(listCmd(x))); }
       break;
-    case 'show': case 'cat': case 'göster':
-      { const c = cmdByNo(rest); if(!c){ println('<span class="red">Komut no 1-' + CMDS.length + ' arası olmalı.</span>'); break; }
+    case 'show':
+      { const c = cmdByNo(rest); if(!c){ println('<span class="red">' + esc(t('t_range', {n:CMDS.length})) + '</span>'); break; }
         const f = fill(c.cmd);
         println('<span class="red b">#' + pad(c.i+1,3) + ' ' + esc(c.t) + '</span>' + (c.r ? ' <span class="amb">[root]</span>' : '') + ' <span class="mut">· ' + esc(CATS[c.c].n) + '</span>');
         println('<span class="wh">$ ' + esc(f) + '</span>'); println('<span class="mut">' + esc(c.d) + '</span>');
-        println(runLinks(f) + (/^(sudo )?nmap\b/.test(f) ? lk('? açıkla', 'exec', f, 'cp') : '')); }
+        println(runLinks(f) + (/^(sudo )?nmap\b/.test(f) ? lk(esc(t('t_explain')), 'exec', f, 'cp') : '')); }
       break;
-    case 'run': case 'çalıştır': case 'calistir':
+    case 'run':
       { let cmd = rest; const c = /^\d+$/.test(rest) ? cmdByNo(rest) : null; if(c) cmd = fill(c.cmd);
         if(!cmd) cmd = lastNmap;
-        if(!cmd){ println('<span class="amb">Çalıştırılacak komut yok.</span> Önce bir nmap komutu yaz.'); break; }
+        if(!cmd){ println('<span class="amb">' + esc(t('t_nothing')) + '</span>'); break; }
         const r = run(cmd);
-        println(r === 'ok' ? '<span class="teal">▶ Termux\'a gönderildi:</span> ' + esc(withRoot(cmd)) : r === 'web' ? '<span class="amb">Web modu:</span> komut panoya kopyalandı → Termux\'a yapıştır.' : '<span class="amb">Gönderilemedi (' + esc(r) + ').</span> Kurulum sekmesine bak.'); }
+        println(r === 'ok' ? '<span class="teal">' + esc(t('t_sent')) + '</span> ' + esc(withRoot(cmd)) : r === 'web' ? '<span class="amb">' + esc(t('t_webcopied')) + '</span>' : '<span class="amb">' + esc(t('t_failed', {e:r})) + '</span>'); }
       break;
     case 'nmap': case 'sudo':
       explain(line); break;
-    case 'explain': case 'açıkla': case 'acikla':
-      if(rest) explain(rest); else println('Kullanım: explain nmap -sV ' + esc(T())); break;
-    case 'ara': case 'search': case 'find':
-      { if(!rest){ println('Kullanım: ara <kelime>'); break; } const q = rest.toLocaleLowerCase('tr'); const m = CMDS.filter(c => c.s.indexOf(q) >= 0);
-        if(!m.length){ println('<span class="amb">Sonuç yok.</span>'); break; } m.slice(0, 40).forEach(x => println(listCmd(x))); if(m.length > 40) println('<span class="mut">… +' + (m.length-40) + ' sonuç daha</span>'); }
+    case 'explain':
+      if(rest) explain(rest); else println(esc(t('t_usage')) + ' explain nmap -sV ' + esc(T())); break;
+    case 'search':
+      { if(!rest){ println(esc(t('t_usage')) + ' search ssl'); break; } const q = rest.toLocaleLowerCase(LANG); const m = CMDS.filter(c => c.s.indexOf(q) >= 0);
+        if(!m.length){ println('<span class="amb">' + esc(t('t_noresult')) + '</span>'); break; } m.slice(0, 40).forEach(x => println(listCmd(x))); if(m.length > 40) println('<span class="mut">' + esc(t('t_more', {n:m.length-40})) + '</span>'); }
       break;
-    case 'hedef': case 'target':
-      if(rest){ setTarget(rest); println('<span class="teal">Hedef →</span> ' + esc(TARGET)); } else println('Hedef: <span class="wh">' + esc(T()) + '</span> <span class="mut">(değiştirmek için: hedef 192.168.1.1)</span>'); break;
+    case 'target':
+      if(rest){ setTarget(rest); println('<span class="teal">' + esc(t('t_target_set')) + '</span> ' + esc(TARGET)); } else println(esc(t('t_target_is')) + ' <span class="wh">' + esc(T()) + '</span> <span class="mut">' + esc(t('t_target_hint')) + '</span>'); break;
     case 'root':
-      if(/^(on|aç|ac|1)$/i.test(rest)) setRoot(true); else if(/^(off|kapat|0)$/i.test(rest)) setRoot(false);
-      println('Root modu: ' + (ROOT ? '<span class="amb">AÇIK</span> (nmap komutlarına sudo eklenir)' : '<span class="teal">KAPALI</span>')); break;
-    case 'setup': case 'kurulum':
+      if(/^(on|aç|ac|an|oui|tak|si|sì|1)$/i.test(rest)) setRoot(true); else if(/^(off|kapat|aus|non|nie|no|0)$/i.test(rest)) setRoot(false);
+      println(esc(t('t_root')) + ' ' + (ROOT ? '<span class="amb">' + esc(t('t_on')) + '</span>' : '<span class="teal">' + esc(t('t_off')) + '</span>')); break;
+    case 'lang':
+      { const code = rest.toLowerCase().slice(0, 2);
+        if(LANGS[code]){ setLang(code); println('<span class="teal">✓</span> ' + esc(LANGS[code].name)); }
+        else println(I18N.order.map(c => lk(c, 'exec', 'lang ' + c) + ' ' + esc(LANGS[c].name)).join('   ')); }
+      break;
+    case 'setup':
       CMDS.filter(c => c.c === CATS.length-1).forEach(c => { println('<span class="wh">$ ' + esc(c.cmd) + '</span> <span class="mut">· ' + esc(c.t) + '</span>'); println(runLinks(c.cmd)); }); break;
-    case 'status': case 'durum':
-      { const s = ST[termuxStatus()] || ST.web; println('<span class="' + (s[1] === 'ok' ? 'teal' : s[1] === 'bad' ? 'red' : 'amb') + ' b">' + s[0] + '</span> ' + esc(s[2])); } break;
-    case 'history': case 'geçmiş': case 'gecmis':
+    case 'status':
+      { const s = termuxStatus(), cl = ST_CLS[s]; println('<span class="' + (cl === 'ok' ? 'teal' : cl === 'bad' ? 'red' : 'amb') + ' b">' + esc(t('st_' + s)) + '</span> ' + esc(t('st_' + s + '_t'))); } break;
+    case 'history':
       hist.slice(-25).forEach((h, i, arr) => println('<span class="mut">' + pad(hist.length - arr.length + i + 1, 3) + '</span> ' + lk(esc(h), 'fill', h))); break;
-    case 'clear': case 'cls': case 'temizle':
+    case 'clear':
       out.innerHTML = ''; break;
     case 'banner': banner(); break;
     case 'whoami': println('iskorpit'); break;
-    case 'date': case 'tarih': println(new Date().toLocaleString('tr-TR')); break;
-    case 'exit': case 'çıkış': go('cmds'); break;
+    case 'date': println(new Date().toLocaleString(LANG)); break;
+    case 'exit': go('cmds'); break;
     default:
-      println('<span class="mut">"' + esc(tk[0]) + '" dahili komut değil — Termux kabuğunda çalıştırılabilir:</span>');
+      println('<span class="mut">' + esc(t('t_notinternal', {c:tk[0]})) + '</span>');
       println(runLinks(line));
   }
   scrollEnd();
@@ -838,8 +866,9 @@ function commonPrefix(a){ let p = a[0]; a.forEach(s => { while(s.indexOf(p) !== 
 function complete(){
   const v = tin.value, parts = v.split(' '), last = parts[parts.length-1];
   let pool;
-  if(parts.length === 1) pool = ['help','ls','show','run','ara','hedef','root','setup','status','history','clear','banner','explain','exit','nmap'];
-  else if(/^(nmap|sudo|explain|run)$/.test(parts[0])) pool = parts[parts.length-2] === '--script' ? SCRIPTS : Object.keys(F);
+  if(parts.length === 1) pool = ['help','ls','show','run','search','target','root','lang','setup','status','history','clear','banner','explain','exit','nmap'];
+  else if(/^(nmap|sudo|explain|run)$/.test(parts[0])) pool = parts[parts.length-2] === '--script' ? SCRIPTS : Object.keys(FL);
+  else if(parts[0] === 'lang') pool = I18N.order.slice();
   else return;
   if(!last) return;
   const m = pool.filter(x => x.indexOf(last) === 0);
@@ -855,11 +884,33 @@ function histMove(d){
   tin.value = hist[hIdx] || ''; const p = tin.value.length; setTimeout(() => tin.setSelectionRange(p, p), 0);
 }
 const KEYS = [['↑','up'],['↓','down'],['TAB','tab'],['nmap ','i'],['-sT ','i'],['-sV ','i'],['-sC ','i'],['-p ','i'],['-F ','i'],['-T4 ','i'],['-Pn ','i'],['--open ','i'],['--script ','i'],['ls','x'],['help','x'],['clear','x'],['run','x']];
-function renderKeys(){
-  $('#keys').innerHTML = KEYS.map((k, i) => '<button type="button" class="key' + (k[1] === 'x' ? ' r' : '') + '" data-k="' + i + '">' + esc(k[0].trim()) + '</button>').join('');
-}
+$('#keys').innerHTML = KEYS.map((k, i) => '<button type="button" class="key' + (k[1] === 'x' ? ' r' : '') + '" data-k="' + i + '">' + esc(k[0].trim()) + '</button>').join('');
 
-/* ───────────── oluşturucu ───────────── */
+/* ───────── builder ───────── */
+const SCAN_OPTS = [['','so_def'],['-sT','so_sT'],['-sS','so_sS'],['-sU','so_sU'],['-sn','so_sn'],['-sA','so_sA'],['-sF','so_sF'],['-sN','so_sN'],['-sX','so_sX'],['-sL','so_sL']];
+const PORT_OPTS = [['','po_def'],['-F','po_F'],['--top-ports 20',null],['-p 1-1024',null],['-p-','po_all'],['custom','po_custom']];
+const SCRIPT_OPTS = [['','sc_none'],['default','sc_default'],['safe','sc_safe'],['vuln','sc_vuln'],['banner','sc_banner'],['http-title,http-headers',null],['ssl-cert,ssl-enum-ciphers',null],['ssh2-enum-algos,ssh-hostkey',null],['dns-brute','sc_dns'],['whois-domain',null],['ftp-anon',null],['smb-os-discovery,smb-protocols',null]];
+const OUT_OPTS = [['','out_none'],['-oN scan.txt','out_txt'],['-oX scan.xml','out_xml'],['-oG scan.gnmap','out_grep'],['-oA scan','out_all']];
+const TG1 = [['-sV','tg_sV'],['-sC','tg_sC'],['-O','tg_O',1],['-A','tg_A',1],['-Pn','tg_Pn'],['-n','tg_n'],['--traceroute',null,1],['-6','tg_6']];
+const TG2 = [['-v','tg_v'],['--open','tg_open'],['--reason','tg_reason']];
+function fillSelect(sel, opts, keepFirstLabelOnly){
+  const v = sel.value;
+  sel.innerHTML = opts.map(o => {
+    const label = o[1] ? (o[0] && o[0] !== 'custom' && !keepFirstLabelOnly ? o[0] + ' · ' + t(o[1]) : t(o[1])) : o[0].split(',').join(', ');
+    return '<option value="' + esc(o[0]) + '">' + esc(label) + '</option>';
+  }).join('');
+  sel.value = v || '';
+}
+function renderToggles(box, list){
+  const on = {}; $$('#' + box.id + ' .tg.on').forEach(b => { on[b.dataset.f] = 1; });
+  box.innerHTML = list.map(o => '<button class="tg' + (on[o[0]] ? ' on' : '') + '" data-f="' + esc(o[0]) + '">' + esc(o[0]) + (o[1] ? ' ' + esc(t(o[1])) : '') + (o[2] ? '<small>ROOT</small>' : '') + '</button>').join('');
+}
+function renderBuilder(){
+  fillSelect($('#bScan'), SCAN_OPTS); fillSelect($('#bPorts'), PORT_OPTS); fillSelect($('#bScript'), SCRIPT_OPTS, true); fillSelect($('#bOut'), OUT_OPTS);
+  // scripts: show "value · label"
+  $$('#bScript option').forEach((op, i) => { const o = SCRIPT_OPTS[i]; if(o[0] && o[1]) op.textContent = o[0] + ' · ' + t(o[1]); });
+  renderToggles($('#bOpts'), TG1); renderToggles($('#bOpts2'), TG2);
+}
 let bTime = '';
 function buildCmd(){
   const p = ['nmap'];
@@ -878,44 +929,68 @@ function buildPreview(){
   const c = buildCmd();
   $('#bPrev').innerHTML = '<span class="ps">$</span>' + hl(withRoot(c));
   const a = analyze(c), notes = [];
-  if(a && a.roots.length) notes.push('⚠ Root gerekir: ' + a.roots.join(' ') + (ROOT ? ' (Root modu açık)' : ' — root yoksa bunları kaldır'));
-  if($('#bScan').value === '-sn' && $('#bPorts').value) notes.push('ℹ -sn ile port seçimi yok sayılır.');
+  if(a && a.roots.length) notes.push(t(ROOT ? 'note_root_on' : 'note_root', {f:a.roots.join(' ')}));
+  if($('#bScan').value === '-sn' && $('#bPorts').value) notes.push(t('note_sn'));
   const n = $('#bNote'); n.textContent = notes.join('  '); n.classList.toggle('on', notes.length > 0);
 }
 function setRoot(v){ ROOT = !!v; store.set('root', ROOT); $('#rootSw').checked = ROOT; buildPreview(); }
 
-/* ───────────── olaylar ───────────── */
+/* ───────── apply language ───────── */
+function renderLangSheet(){
+  $('#lgrid').innerHTML = I18N.order.map(c => '<button class="lopt' + (c === LANG ? ' on' : '') + '" data-lang="' + c + '"><i>' + c.toUpperCase() + '</i><b>' + esc(LANGS[c].name) + '</b></button>').join('');
+}
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  $$('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+  $$('[data-ih]').forEach(el => { el.innerHTML = t(el.dataset.ih); });
+  $$('[data-ip]').forEach(el => { el.placeholder = t(el.dataset.ip); });
+  $$('.code[data-cmd]').forEach(el => {
+    const c = el.dataset.cmd;
+    el.innerHTML = '<span>' + esc(c) + '</span><button data-copy="' + esc(c) + '">' + esc(t('copy')) + '</button>' + (el.dataset.runnable ? '<button data-run="' + esc(c) + '">▶</button>' : '');
+  });
+  $('#kicker').textContent = '// ' + t('kicker', {n:CMDS.length, m:CATS.length});
+  $('#lngCode').textContent = LANG.toUpperCase();
+  $('#lngBtn2').textContent = LANGS[LANG].name + ' ▾';
+}
+function setLang(code){
+  if(!LANGS[code]) return;
+  LANG = code; store.set('lang', code);
+  applyCatalogLang(); applyStatic(); renderChips(); renderList(); renderBuilder(); buildPreview(); refreshStatus(); renderLangSheet();
+}
+
+/* ───────── events ───────── */
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-a],[data-v],[data-cat],[data-run],[data-copy],[data-exec],[data-fill],[data-url],[data-x],[data-b],[data-k],[data-t],.tg');
+  const el = e.target.closest('[data-a],[data-v],[data-cat],[data-run],[data-copy],[data-exec],[data-fill],[data-url],[data-x],[data-b],[data-k],[data-t],[data-lang],[data-sheet],.tg,.sheet');
   if(!el) return;
   const d = el.dataset;
+  if(d.lang){ setLang(d.lang); $('#sheet').classList.remove('on'); toast('✓ ' + LANGS[d.lang].name); return; }
+  if(d.sheet){ renderLangSheet(); $('#sheet').classList.add('on'); return; }
+  if(el.id === 'sheet'){ el.classList.remove('on'); return; }
   if(d.a){ const c = CMDS[+el.closest('.card').dataset.i], f = fill(c.cmd);
     if(d.a === 'copy') copy(f); else if(d.a === 'run') run(f); else if(d.a === 'term'){ go('term'); exec(/^nmap\b/.test(f) ? f : 'show ' + (c.i+1)); }
     return; }
   if(d.v){ go(d.v); return; }
   if(d.cat !== undefined){ curCat = +d.cat; renderChips(); renderList(); const hero = $('.hero'); const y = hero.offsetTop + hero.offsetHeight - $('.hdr').offsetHeight; if(window.scrollY > y) window.scrollTo(0, y); return; }
-  if(d.run !== undefined){ const r = run(d.run); if(curView === 'term'){ println(r === 'ok' ? '<span class="teal">▶ Termux\'a gönderildi</span>' : r === 'web' ? '<span class="amb">Web modu: kopyalandı → Termux\'a yapıştır</span>' : '<span class="amb">Gönderilemedi (' + esc(r) + ')</span>'); scrollEnd(); } return; }
+  if(d.run !== undefined){ const r = run(d.run); if(curView === 'term'){ println(r === 'ok' ? '<span class="teal">' + esc(t('t_sent')) + '</span>' : r === 'web' ? '<span class="amb">' + esc(t('t_webcopied')) + '</span>' : '<span class="amb">' + esc(t('t_failed', {e:r})) + '</span>'); scrollEnd(); } return; }
   if(d.copy !== undefined){ copy(d.copy); return; }
   if(d.exec !== undefined){ if(curView !== 'term') go('term'); exec(d.exec); return; }
   if(d.fill !== undefined){ tin.value = d.fill; tin.focus(); return; }
   if(d.url){ if(A && A.openUrl) A.openUrl(d.url); else window.open(d.url, '_blank', 'noopener'); return; }
   if(d.x){
-    if(d.x === 'openTermux'){ if(A) A.openTermux(); else toast('Web modunda Termux\'u kendin aç'); }
-    else if(d.x === 'perm'){ if(!A) toast('İzin sadece APK sürümünde'); else if(termuxStatus() === 'missing') toast('Önce Termux\'u kur'); else if(termuxStatus() === 'ready') toast('İzin zaten verilmiş ✓'); else A.requestTermuxPermission(); }
-    else if(d.x === 'appset'){ if(A) A.openAppSettings(); else toast('Sadece APK sürümünde'); }
+    if(d.x === 'openTermux'){ if(A) A.openTermux(); else toast(t('open_termux_web')); }
+    else if(d.x === 'perm'){ if(!A) toast(t('apk_only')); else if(termuxStatus() === 'missing') toast(t('install_first')); else if(termuxStatus() === 'ready') toast(t('perm_ok')); else A.requestTermuxPermission(); }
+    else if(d.x === 'appset'){ if(A) A.openAppSettings(); else toast(t('apk_only')); }
     return; }
   if(d.b){ const c = buildCmd(); if(d.b === 'copy') copy(withRoot(c)); else if(d.b === 'run') run(c); else { go('term'); exec(c); } return; }
   if(d.k !== undefined){ const k = KEYS[+d.k];
     if(k[1] === 'up') histMove(-1); else if(k[1] === 'down') histMove(1); else if(k[1] === 'tab') complete();
-    else if(k[1] === 'x'){ exec(k[0]); } else insertAtCursor(k[0]);
+    else if(k[1] === 'x') exec(k[0]); else insertAtCursor(k[0]);
     return; }
   if(d.t !== undefined){ bTime = d.t; $$('#bTime button').forEach(b => b.classList.toggle('on', b === el)); buildPreview(); return; }
   if(el.classList.contains('tg')){ el.classList.toggle('on'); buildPreview(); }
 });
-// hızlı tuşlar klavyeyi kapatmasın
 $('#keys').addEventListener('mousedown', e => e.preventDefault());
-$('#keys').addEventListener('touchstart', e => { if(document.activeElement === tin) e.preventDefault(); const b = e.target.closest('[data-k]'); if(b && document.activeElement === tin) b.click(); }, {passive:false});
-
+$('#keys').addEventListener('touchstart', e => { if(document.activeElement === tin){ e.preventDefault(); const b = e.target.closest('[data-k]'); if(b) b.click(); } }, {passive:false});
 $('#tform').addEventListener('submit', e => { e.preventDefault(); const v = tin.value; tin.value = ''; exec(v); });
 tin.addEventListener('keydown', e => {
   if(e.key === 'ArrowUp'){ e.preventDefault(); histMove(-1); }
@@ -925,22 +1000,17 @@ tin.addEventListener('keydown', e => {
 tin.addEventListener('focus', () => { document.body.classList.add('kb'); setTimeout(scrollEnd, 250); });
 tin.addEventListener('blur', () => document.body.classList.remove('kb'));
 window.addEventListener('resize', () => { if(curView === 'term') scrollEnd(); });
-
 $$('.tgtIn').forEach(i => { i.value = TARGET; i.addEventListener('input', () => setTarget(i.value, i)); });
 $('#q').addEventListener('input', () => { clearTimeout(rT); rT = setTimeout(renderList, 120); });
 ['#bScan','#bPorts','#bScript','#bOut'].forEach(s => $(s).addEventListener('change', () => { $('#bPCustom').style.display = $('#bPorts').value === 'custom' ? 'block' : 'none'; buildPreview(); }));
 $('#bPCustom').addEventListener('input', buildPreview);
 $('#rootSw').addEventListener('change', e => setRoot(e.target.checked));
-$$('.code[data-cmd]').forEach(el => {
-  const c = el.dataset.cmd;
-  el.innerHTML = '<span>' + esc(c) + '</span><button data-copy="' + esc(c) + '">Kopyala</button>' + (el.dataset.runnable ? '<button data-run="' + esc(c) + '">▶</button>' : '');
-});
 document.addEventListener('visibilitychange', () => { if(!document.hidden) refreshStatus(); });
 
-/* ───────────── başlat ───────────── */
-$('#kicker').textContent = '// ' + CMDS.length + ' KOMUT · ' + CATS.length + ' KATEGORİ';
+/* ───────── start ───────── */
 $('#rootSw').checked = ROOT;
-renderChips(); renderList(); renderKeys(); banner(); buildPreview(); refreshStatus();
+setLang(LANG);
+banner();
 })();
 </script>
 </body>
