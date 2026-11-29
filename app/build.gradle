@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.iskorpit.nmaptools'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.iskorpit.nmaptools"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Sabit imza: yeni sürümler eskisinin üzerine kurulabilsin diye
+    signingConfigs {
+        iskorpit {
+            storeFile file('iskorpit.jks')
+            storePassword 'iskorpit2026'
+            keyAlias 'iskorpit'
+            keyPassword 'iskorpit2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.iskorpit
+        }
+        debug {
+            signingConfig signingConfigs.iskorpit
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+base {
+    archivesName = "iskorpit-nmap-tools"
+}

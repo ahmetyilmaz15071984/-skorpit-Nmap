@@ -1,0 +1,45 @@
+name: APK Derle
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Projeyi bul (zip yüklendiyse aç)
+        run: |
+          ZIP=$(ls *.zip 2>/dev/null | head -n1 || true)
+          if [ -n "$ZIP" ]; then unzip -o -q "$ZIP" -d _src; fi
+          P=$(dirname "$(find . -name settings.gradle -not -path './.git/*' | head -n1)")
+          echo "Proje klasörü: $P"
+          echo "P=$P" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: APK derle
+        run: |
+          cd "$P"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iskorpit-nmap-tools-apk
+          path: ${{ env.P }}/app/build/outputs/apk/release/*.apk
+
+      - name: Releases'a koy
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: iskorpit Nmap tools v1.0.${{ github.run_number }}
+          files: ${{ env.P }}/app/build/outputs/apk/release/*.apk
